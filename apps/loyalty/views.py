@@ -90,7 +90,10 @@ def customer_card(request, token):
 def self_enroll(request, program_id):
     """Page for new customers to register for a loyalty program."""
     program = get_object_or_404(LoyaltyProgram, id=program_id)
-    
+    merchant = program.merchant
+    if merchant.slug:
+        return redirect('loyalty:merchant_enroll', merchant_slug=merchant.slug)
+
     # ─── SUBSCRIPTION ENFORCEMENT ───
     from apps.billing.services import ensure_merchant_subscription
     sub = ensure_merchant_subscription(program.merchant)
@@ -117,20 +120,21 @@ def self_enroll(request, program_id):
                 messages.info(request, "Bienvenue ! Voici votre carte existante.")
                 return redirect('loyalty:customer_card', token=str(existing.qr_token))
 
-            card, _ = enroll_customer(
+            card, created = enroll_customer(
                 program,
                 customer_name=form.cleaned_data['customer_name'],
                 customer_phone=phone,
                 customer_email=form.cleaned_data.get('customer_email', ''),
+                force_pending=True,
             )
-            if card.is_membership_usable:
-                messages.success(request, "Félicitations ! Votre carte est prête.")
+            if not created and card.is_membership_usable:
+                messages.info(request, "Bienvenue ! Voici votre carte existante.")
                 return redirect('loyalty:customer_card', token=str(card.qr_token))
             messages.success(request, "Votre demande a été envoyée. Le commerce va valider votre inscription.")
             return render(request, 'loyalty/enroll_success.html', {
                 'merchant': program.merchant,
                 'cards': [card],
-                'created_count': 1,
+                'created_count': 1 if created else 0,
                 'pending': True,
             })
     else:
@@ -149,13 +153,19 @@ def self_enroll(request, program_id):
 
 @login_required
 def program_qr(request, program_id):
-    """Génère le QR code PNG du lien d'inscription au programme."""
+    """Génère le QR code PNG du lien d'inscription (global marchand si slug disponible)."""
     program = get_object_or_404(
         LoyaltyProgram, id=program_id, merchant=request.user.merchant_profile
     )
-    join_url = request.build_absolute_uri(
-        reverse('loyalty:self_enroll', args=[program.id])
-    )
+    merchant = program.merchant
+    if merchant.slug:
+        join_url = request.build_absolute_uri(
+            reverse('loyalty:merchant_enroll', args=[merchant.slug])
+        )
+    else:
+        join_url = request.build_absolute_uri(
+            reverse('loyalty:self_enroll', args=[program.id])
+        )
     img = qrcode.make(join_url)
     buffer = io.BytesIO()
     img.save(buffer, format='PNG')

@@ -85,6 +85,7 @@ def overview(request):
 
     return render(request, 'dashboard/overview.html', {
         'program': program,
+        'merchant': merchant,
         'stats': stats,
         'daily_transactions': daily_transactions,
         'recent_cards': recent_cards,

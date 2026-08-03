@@ -14,7 +14,15 @@ def initial_membership_state(merchant, *, auto_approve=False):
     return 'approved', True
 
 
-def enroll_customer(program, customer_name, customer_phone='', customer_email='', *, auto_approve=False):
+def enroll_customer(
+    program,
+    customer_name,
+    customer_phone='',
+    customer_email='',
+    *,
+    auto_approve=False,
+    force_pending=False,
+):
     """Crée ou retourne une carte pour un programme. Retourne (carte, created)."""
     existing = LoyaltyCard.objects.filter(
         program=program,
@@ -24,7 +32,10 @@ def enroll_customer(program, customer_name, customer_phone='', customer_email=''
     if existing:
         return existing, False
 
-    status, is_active = initial_membership_state(program.merchant, auto_approve=auto_approve)
+    if force_pending:
+        status, is_active = 'pending', False
+    else:
+        status, is_active = initial_membership_state(program.merchant, auto_approve=auto_approve)
     card = LoyaltyCard.objects.create(
         program=program,
         customer_name=customer_name,
