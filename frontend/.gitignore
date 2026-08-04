@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...sauf le modèle, qui doit suivre le dépôt : c'est son absence sur le VPS qui a
+# fait tomber le build de prod sur les valeurs localhost par défaut.
+!.env.example
 
 # vercel
 .vercel

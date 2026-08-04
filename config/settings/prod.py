@@ -7,6 +7,10 @@ ALLOWED_HOSTS = [
     "yokalma.linkup.sn",
 ]
 
+# Sans cette ligne, VITRINE_URL garderait le repli dev de base.py (localhost:3000)
+# et le '/' de Django redirigerait les visiteurs vers leur propre machine.
+VITRINE_URL = os.getenv('VITRINE_URL', 'https://yokalma.com').rstrip('/')  # noqa: F405
+
 # Email configuration for production
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
