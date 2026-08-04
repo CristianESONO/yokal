@@ -1,9 +1,15 @@
+const glob = require('fast-glob');
+const fs = require('fs');
+
+const templateFiles = glob.sync(['templates/**/*.html', 'apps/**/*.html']);
+const rawContent = templateFiles.map(file => ({
+  raw: fs.readFileSync(file, 'utf8'),
+  extension: 'html',
+}));
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './templates/**/*.html',
-    './apps/**/templates/**/*.html',
-  ],
+  content: rawContent,
   theme: {
     extend: {
       fontFamily: {
