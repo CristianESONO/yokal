@@ -18,7 +18,7 @@
     <div>
       <div class="text-[10px] font-black text-primary uppercase tracking-widest mb-2">Lien global recommandé</div>
       <h2 class="text-lg font-black text-gray-900 mb-1">Inscription à tous vos programmes</h2>
-      <p class="text-xs text-gray-500 font-medium">Partagez ce lien unique — vos clients choisissent le(s) programme(s) souhaité(s).</p>
+      <p class="text-xs text-gray-500 font-medium">Partagez ce lien unique — vos clients choisissent le(s) programme(s), remplissent leurs infos et envoient une demande d'adhésion.</p>
       <p class="text-[10px] text-gray-400 font-medium mt-3 break-all">{{ request.scheme }}://{{ request.get_host }}{% url 'loyalty:merchant_enroll' merchant_slug=user.merchant_profile.slug %}</p>
     </div>
     <div class="flex flex-wrap gap-2">
@@ -80,10 +80,12 @@
            class="flex-1 sm:flex-none text-center px-4 py-3 md:py-2.5 bg-primary/10 text-primary text-[10px] md:text-xs font-black rounded-xl hover:bg-primary/20 transition-all">
           + Client
         </a>
-        <button type="button" onclick="openProgramQr({{ p.id }})"
+        {% if user.merchant_profile.slug %}
+        <button type="button" onclick="openProgramQr()"
                 class="flex-1 sm:flex-none text-center px-4 py-3 md:py-2.5 bg-gray-100 text-gray-900 text-[10px] md:text-xs font-black rounded-xl hover:bg-gray-200 transition-all">
           QR Code
         </button>
+        {% endif %}
         {% if program_rows|length > 1 %}
         <form method="post" action="{% url 'loyalty:delete_program' program_id=p.id %}" class="flex-1 sm:flex-none"
               onsubmit="return confirm('Supprimer le programme « {{ p.name }} » ? Les cartes clients seront conservées.')">
@@ -95,30 +97,25 @@
         </form>
         {% endif %}
       </div>
-
-      <p class="text-[10px] text-gray-400 font-medium mt-4 break-all">
-        {{ request.scheme }}://{{ request.get_host }}{% url 'loyalty:self_enroll' program_id=p.id %}
-      </p>
     </div>
   </div>
   {% endwith %}
   {% endfor %}
 </div>
 
+{% if user.merchant_profile.slug %}
 <div id="program-qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onclick="closeProgramQr(event)">
   <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full shadow-2xl text-center" onclick="event.stopPropagation()">
     <h3 class="text-lg font-black text-gray-900 mb-2">QR Code d'inscription</h3>
-    <p id="program-qr-name" class="text-xs text-gray-400 font-medium mb-6"></p>
-    <img id="program-qr-img" src="" alt="QR Code" class="w-64 h-64 mx-auto rounded-2xl border border-gray-100">
+    <p class="text-xs text-gray-400 font-medium mb-6">Lien global — le client choisit ses programmes</p>
+    <img id="program-qr-img" src="{% url 'loyalty:merchant_qr' merchant_slug=user.merchant_profile.slug %}" alt="QR Code" class="w-64 h-64 mx-auto rounded-2xl border border-gray-100">
     <button type="button" onclick="closeProgramQr()" class="mt-6 w-full px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold rounded-xl transition-all">Fermer</button>
   </div>
 </div>
 
 <script>
-function openProgramQr(programId) {
+function openProgramQr() {
   const modal = document.getElementById('program-qr-modal');
-  const img = document.getElementById('program-qr-img');
-  img.src = '/program/' + programId + '/qr/';
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 }
@@ -128,6 +125,7 @@ function closeProgramQr(event) {
   document.body.style.overflow = '';
 }
 </script>
+{% endif %}
 
 {% else %}
 <div class="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm p-12 text-center max-w-lg mx-auto">

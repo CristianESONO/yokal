@@ -85,6 +85,7 @@ def overview(request):
 
     return render(request, 'dashboard/overview.html', {
         'program': program,
+        'merchant': merchant,
         'stats': stats,
         'daily_transactions': daily_transactions,
         'recent_cards': recent_cards,
@@ -111,14 +112,13 @@ def customers(request):
     ).select_related('program').order_by('-created_at')
 
     if program:
+        cards_qs = program.cards.filter(is_deleted=False).select_related('program').prefetch_related('rewards')
         if status_filter == 'pending':
-            cards = pending_cards
+            cards = pending_cards.filter(program=program)
+        elif status_filter == 'all':
+            cards = cards_qs.order_by('-created_at')
         else:
-            cards_qs = program.cards.filter(is_deleted=False).select_related('program').prefetch_related('rewards')
-            if status_filter == 'all':
-                cards = cards_qs.order_by('-created_at')
-            else:
-                cards = cards_qs.filter(membership_status='approved').order_by('-created_at')
+            cards = cards_qs.filter(membership_status='approved').order_by('-created_at')
 
         total_customers = cards_qs.filter(membership_status='approved').count()
 

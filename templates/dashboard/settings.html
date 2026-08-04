@@ -374,12 +374,12 @@
       <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8 space-y-8">
         <div>
           <h2 class="text-xl font-bold text-gray-900 mb-1">Lien global d'inscription</h2>
-          <p class="text-xs text-gray-400 font-medium">Un seul lien pour tous vos programmes — le client choisit ceux auxquels il adhère.</p>
+          <p class="text-xs text-gray-400 font-medium">Un seul lien pour tous vos programmes — le client choisit ceux auxquels il adhère, puis envoie une demande que vous validez.</p>
         </div>
         {% if merchant.slug %}
         <div class="flex flex-col sm:flex-row gap-3">
           <div class="flex-1 bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-sm font-bold text-gray-900 flex items-center justify-between group">
-            <span class="share-link-text truncate pr-4">{{ request.scheme }}://{{ request.get_host }}{% url 'loyalty:merchant_enroll' merchant_slug=merchant.slug %}</span>
+            <span id="merchant-share-link-settings" class="truncate pr-4">{{ request.scheme }}://{{ request.get_host }}{% url 'loyalty:merchant_enroll' merchant_slug=merchant.slug %}</span>
           </div>
           <div class="flex gap-2">
             <button type="button" onclick="copyShareLink()" class="px-5 py-4 bg-primary text-white font-bold rounded-2xl transition-all flex items-center gap-2">
@@ -390,29 +390,20 @@
             </button>
           </div>
         </div>
+        <p class="text-[10px] text-gray-400 font-medium">Les anciens liens par programme (ex. <code class="bg-gray-100 px-1 rounded">/program/9/join/</code>) redirigent automatiquement vers ce lien.</p>
         {% else %}
         <p class="text-sm text-gray-400 font-medium">Configurez votre commerce pour obtenir un lien de partage.</p>
         {% endif %}
 
-        {% if program %}
-        <div class="pt-6 border-t border-gray-100">
-          <h3 class="text-sm font-black text-gray-900 mb-1">Lien programme « {{ program.name }} »</h3>
-          <p class="text-xs text-gray-400 font-medium mb-4">Lien direct vers un programme spécifique (rétrocompatibilité).</p>
-          <div class="bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-xs font-bold text-gray-600 break-all">
-            {{ request.scheme }}://{{ request.get_host }}{% url 'loyalty:self_enroll' program_id=program.id %}
-          </div>
-        </div>
-        {% endif %}
-
         <div class="pt-6 border-t border-gray-100">
           <h3 class="text-sm font-black text-gray-900 mb-1">Validation des adhésions</h3>
-          <p class="text-xs text-gray-400 font-medium mb-4">Exiger votre approbation avant qu'un client puisse utiliser sa carte.</p>
+          <p class="text-xs text-gray-400 font-medium mb-4">Les demandes via le lien de partage sont toujours en attente de votre approbation avant activation de la carte.</p>
           <form method="post" class="flex items-center justify-between p-5 bg-gray-50 rounded-2xl border border-gray-100">
             {% csrf_token %}
             <input type="hidden" name="form_type" value="membership">
             <div>
-              <div class="font-bold text-gray-900 text-sm">Validation manuelle</div>
-              <p class="text-[10px] text-gray-400 font-medium mt-1">Les nouvelles adhésions passent en « en attente » jusqu'à votre accord.</p>
+              <div class="font-bold text-gray-900 text-sm">Validation manuelle (création par le dashboard)</div>
+              <p class="text-[10px] text-gray-400 font-medium mt-1">Appliquée aussi quand vous créez une carte depuis le tableau de bord.</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" name="require_membership_approval" class="sr-only peer" {% if merchant.require_membership_approval %}checked{% endif %} onchange="this.form.submit()">

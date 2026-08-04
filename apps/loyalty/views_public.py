@@ -1,7 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import Http404
 from django.contrib import messages
-from django.urls import reverse
 
 from apps.accounts.models import MerchantProfile
 from apps.loyalty.models import LoyaltyProgram
@@ -32,7 +31,7 @@ def merchant_public_page(request, merchant_slug):
 
 
 def merchant_self_enroll(request, merchant_slug):
-    """Adhésion globale : choix d'un ou plusieurs programmes puis formulaire."""
+    """Adhésion globale : choix de programmes, infos client, validation par le gérant."""
     merchant = get_object_or_404(MerchantProfile, slug=merchant_slug)
     programs = merchant.programs.filter(active=True).order_by('name')
 
@@ -60,6 +59,7 @@ def merchant_self_enroll(request, merchant_slug):
                     customer_name=name,
                     customer_phone=phone,
                     customer_email=email,
+                    force_pending=True,
                 )
                 if created:
                     created_cards.append(card)
@@ -69,19 +69,19 @@ def merchant_self_enroll(request, merchant_slug):
             all_cards = created_cards + existing_cards
             if not all_cards:
                 messages.error(request, "Aucune carte n'a pu être créée.")
-            elif len(all_cards) == 1 and all_cards[0].is_membership_usable and not created_cards:
+            elif (
+                len(all_cards) == 1
+                and not created_cards
+                and all_cards[0].is_membership_usable
+            ):
                 messages.info(request, "Bienvenue ! Voici votre carte existante.")
                 return redirect('loyalty:customer_card', token=str(all_cards[0].qr_token))
-            elif len(all_cards) == 1 and len(created_cards) == 1 and created_cards[0].is_membership_usable:
-                messages.success(request, "Félicitations ! Votre carte est prête.")
-                return redirect('loyalty:customer_card', token=str(created_cards[0].qr_token))
             else:
-                pending = any(c.is_pending_membership for c in all_cards)
                 return render(request, 'loyalty/enroll_success.html', {
                     'merchant': merchant,
                     'cards': all_cards,
                     'created_count': len(created_cards),
-                    'pending': pending,
+                    'pending': True,
                 })
     else:
         form = MerchantEnrollForm(merchant=merchant)
