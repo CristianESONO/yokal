@@ -3,13 +3,13 @@
 
 <!-- Header -->
 <div class="mb-8">
-  <div class="flex items-center gap-2 text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+  <div class="flex items-center gap-2 text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">
     <span>Dashboard</span>
     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="text-gray-900">Paramètres</span>
+    <span class="text-brand-950">Paramètres</span>
   </div>
-  <h1 class="text-3xl font-black text-gray-900 mb-1">Paramètres</h1>
-  <p class="text-sm text-gray-500 font-medium">Personnalisez votre programme de fidélité</p>
+  <h1 class="text-3xl font-semibold text-brand-950 mb-1">Paramètres</h1>
+  <p class="text-sm text-zinc-500 font-medium">Personnalisez votre programme de fidélité</p>
 </div>
 
 <!-- Tabs Navigation -->
@@ -56,36 +56,36 @@
   <!-- Left Side: Form Content -->
   <div class="lg:col-span-7">
     <div id="content-commerce" class="tab-content">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
         <div class="mb-8">
-          <h2 class="text-xl font-bold text-gray-900 mb-1">Informations du commerce</h2>
-          <p class="text-xs text-gray-400 font-medium">Nom et identité visuelle</p>
+          <h2 class="text-xl font-bold text-brand-950 mb-1">Informations du commerce</h2>
+          <p class="text-xs text-zinc-400 font-medium">Nom et identité visuelle</p>
         </div>
         <form method="post" enctype="multipart/form-data" class="space-y-6">
           {% csrf_token %}
           <input type="hidden" name="form_type" value="commerce">
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Nom du commerce</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Nom du commerce</label>
             <input type="text" name="business_name" id="input-biz-name" value="{{ user.merchant_profile.business_name }}" 
                    oninput="updateCardPreview()"
-                   class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+                   class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Identifiant unique (slug)</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Identifiant unique (slug)</label>
             <div class="relative">
               <input type="text" value="{{ user.merchant_profile.business_name|slugify }}" 
-                     class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-sm font-bold text-gray-900 outline-none">
+                     class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none">
             </div>
-            <p class="mt-2 text-[10px] text-gray-400 font-medium">Votre lien public : <a href="{% url 'loyalty:public_merchant' merchant_slug=user.merchant_profile.slug %}" target="_blank" class="text-primary font-bold hover:underline">{{ request.scheme }}://{{ request.get_host }}/m/{{ user.merchant_profile.slug }}/</a></p>
+            <p class="mt-2 text-[10px] text-zinc-400 font-medium">Votre lien public : <a href="{% url 'loyalty:public_merchant' merchant_slug=user.merchant_profile.slug %}" target="_blank" class="text-primary font-bold hover:underline">{{ request.scheme }}://{{ request.get_host }}/m/{{ user.merchant_profile.slug }}/</a></p>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Logo</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Logo</label>
             <div class="flex flex-col sm:items-center sm:flex-row gap-6">
-              <div class="w-20 h-20 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center overflow-hidden flex-shrink-0 mx-auto sm:mx-0">
+              <div class="w-20 h-20 rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center overflow-hidden flex-shrink-0 mx-auto sm:mx-0">
                 {% if user.merchant_profile.logo %}
                   <img src="{{ user.merchant_profile.logo.url }}" class="w-full h-full object-contain bg-white">
                 {% else %}
-                  <span class="text-2xl text-gray-300 font-black">{{ user.merchant_profile.business_name|first }}</span>
+                  <span class="text-2xl text-gray-300 font-semibold">{{ user.merchant_profile.business_name|first }}</span>
                 {% endif %}
               </div>
               <div class="text-center sm:text-left">
@@ -99,7 +99,7 @@
 
                     <button type="button"
                             onclick="document.getElementById('logo-upload').click();"
-                            class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-900 text-[10px] md:text-xs font-bold rounded-xl transition-all">
+                            class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-brand-950 text-[10px] md:text-xs font-bold rounded-xl transition-all">
                         Modifier
                     </button>
 
@@ -110,7 +110,7 @@
                         Supprimer
                     </button>
                 </div>
-                <p class="text-[9px] md:text-[10px] text-gray-400 font-medium tracking-tight">Format JPG, PNG. Max 5MB.</p>
+                <p class="text-[9px] md:text-[10px] text-zinc-400 font-medium tracking-tight">Format JPG, PNG. Max 5MB.</p>
               </div>
             </div>
           </div>
@@ -122,50 +122,50 @@
     </div>
 
     <div id="content-programme" class="tab-content hidden">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
         <div class="mb-8">
-          <h2 class="text-xl font-bold text-gray-900 mb-1">Programme de fidélité</h2>
-          <p class="text-xs text-gray-400 font-medium">Type et récompense</p>
+          <h2 class="text-xl font-bold text-brand-950 mb-1">Programme de fidélité</h2>
+          <p class="text-xs text-zinc-400 font-medium">Type et récompense</p>
         </div>
         <form method="post" class="space-y-8">
           {% csrf_token %}
           <input type="hidden" name="form_type" value="programme">
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">Type de programme</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-4">Type de programme</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <button type="button" class="p-6 rounded-2xl border-2 border-primary bg-primary/5 text-left transition-all">
                 <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center mb-4">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
-                <div class="font-bold text-gray-900 text-sm mb-1">Tampons</div>
-                <p class="text-[10px] text-gray-400 font-medium leading-relaxed">Fixé à {{ program.reward_threshold|default:"10" }}</p>
+                <div class="font-bold text-brand-950 text-sm mb-1">Tampons</div>
+                <p class="text-[10px] text-zinc-400 font-medium leading-relaxed">Fixé à {{ program.reward_threshold|default:"10" }}</p>
               </button>
-              <button type="button" class="p-6 rounded-2xl border-2 border-gray-100 hover:border-gray-200 bg-white text-left transition-all group">
-                <div class="w-10 h-10 rounded-xl bg-gray-50 group-hover:bg-gray-100 text-gray-400 flex items-center justify-center mb-4">
+              <button type="button" class="p-6 rounded-2xl border-2 border-zinc-100 hover:border-zinc-200 bg-white text-left transition-all group">
+                <div class="w-10 h-10 rounded-xl bg-zinc-50 group-hover:bg-zinc-100 text-zinc-400 flex items-center justify-center mb-4">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
-                <div class="font-bold text-gray-400 text-sm mb-1 group-hover:text-gray-900">Points</div>
-                <p class="text-[10px] text-gray-400 font-medium leading-relaxed italic">Cumul progressif (Arrive bientôt)</p>
+                <div class="font-bold text-zinc-400 text-sm mb-1 group-hover:text-brand-950">Points</div>
+                <p class="text-[10px] text-zinc-400 font-medium leading-relaxed italic">Cumul progressif (Arrive bientôt)</p>
               </button>
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Nombre de tampons</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Nombre de tampons</label>
             <input type="text" value="{{ program.reward_threshold|default:'10' }}" readonly
-                   class="w-full bg-gray-100 border border-gray-100 rounded-2xl px-5 py-4 text-sm font-bold text-gray-500 cursor-not-allowed">
-            <p class="mt-2 text-[10px] text-gray-400 font-medium">Le mode Tampons est bloqué à {{ program.reward_threshold|default:"10" }} pour le moment.</p>
+                   class="w-full bg-zinc-100 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-zinc-500 cursor-not-allowed">
+            <p class="mt-2 text-[10px] text-zinc-400 font-medium">Le mode Tampons est bloqué à {{ program.reward_threshold|default:"10" }} pour le moment.</p>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">Devise du programme</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-4">Devise du programme</label>
             <input type="hidden" name="currency" id="currency-input" value="{{ program.currency|default:'XOF' }}">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {% for code, label in currency_choices %}
               <button type="button"
                       onclick="setProgramCurrency('{{ code }}')"
-                      class="currency-choice-btn p-4 rounded-2xl border-2 text-left transition-all {% if program.currency|default:'XOF' == code %}border-primary bg-primary/5{% else %}border-gray-100 hover:border-gray-200 bg-white{% endif %}"
+                      class="currency-choice-btn p-4 rounded-2xl border-2 text-left transition-all {% if program.currency|default:'XOF' == code %}border-primary bg-primary/5{% else %}border-zinc-100 hover:border-zinc-200 bg-white{% endif %}"
                       data-currency="{{ code }}">
-                <div class="font-bold text-gray-900 text-sm mb-1">{{ label }}</div>
-                <p class="text-[10px] text-gray-400 font-medium">
+                <div class="font-bold text-brand-950 text-sm mb-1">{{ label }}</div>
+                <p class="text-[10px] text-zinc-400 font-medium">
                   {% if code == 'XOF' %}Symbole : FCFA{% elif code == 'EUR' %}Symbole : €{% elif code == 'USD' %}Symbole : ${% endif %}
                 </p>
               </button>
@@ -173,17 +173,17 @@
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Description de la récompense</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Description de la récompense</label>
             <input type="text" name="reward_description" id="input-reward-desc" value="{{ program.reward_description }}"
                    oninput="updateCardPreview()"
                    placeholder="Ex: 1 café offert, -10% sur le prochain achat..."
-                   class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+                   class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Date de fin du programme</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Date de fin du programme</label>
             <input type="date" name="ends_at" value="{% if program.ends_at %}{{ program.ends_at|date:'Y-m-d' }}{% endif %}"
-                   class="w-full max-w-xs bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
-            <p class="mt-2 text-[10px] text-gray-400 font-medium leading-relaxed">
+                   class="w-full max-w-xs bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+            <p class="mt-2 text-[10px] text-zinc-400 font-medium leading-relaxed">
               À cette date le programme sera désactivé automatiquement. Les cartes et la base clients sont conservées.
               {% if program.ends_at and not program.active %}
               <span class="block mt-1 text-amber-600 font-bold">Ce programme est expiré depuis le {{ program.ends_at|date:"d/m/Y" }}.</span>
@@ -200,10 +200,10 @@
     </div>
 
     <div id="content-design" class="tab-content hidden">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
         <div class="mb-8">
-          <h2 class="text-xl font-bold text-gray-900 mb-1">Design de la carte</h2>
-          <p class="text-xs text-gray-400 font-medium">Couleur principale</p>
+          <h2 class="text-xl font-bold text-brand-950 mb-1">Design de la carte</h2>
+          <p class="text-xs text-zinc-400 font-medium">Couleur principale</p>
         </div>
         <form method="post" class="space-y-8">
           {% csrf_token %}
@@ -215,22 +215,22 @@
             <!-- Codes couleur hexadécimaux -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Couleur principale</label>
-                <div class="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3">
+                <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Couleur principale</label>
+                <div class="flex items-center gap-3 bg-zinc-50 border border-zinc-100 rounded-2xl px-4 py-3">
                   <input type="color" id="color-picker" value="{{ program.color_primary|default:'#3b82f6' }}" oninput="setAccentColor(this.value)" class="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-none shrink-0">
                   <div class="flex-1">
-                    <span class="text-[10px] font-bold text-gray-400 uppercase">Code hex</span>
-                    <input type="text" id="color-hex" value="{{ program.color_primary|default:'#3b82f6' }}" oninput="setAccentColor(this.value)" placeholder="#3B82F6" maxlength="7" class="w-full bg-transparent text-base font-mono font-bold text-gray-900 outline-none uppercase">
+                    <span class="text-[10px] font-bold text-zinc-400 uppercase">Code hex</span>
+                    <input type="text" id="color-hex" value="{{ program.color_primary|default:'#3b82f6' }}" oninput="setAccentColor(this.value)" placeholder="#3B82F6" maxlength="7" class="w-full bg-transparent text-base font-mono font-bold text-brand-950 outline-none uppercase">
                   </div>
                 </div>
               </div>
               <div id="secondary-color-section" class="{% if program.color_primary == program.color_secondary %}hidden{% endif %}">
-                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Couleur secondaire</label>
-                <div class="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3">
+                <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Couleur secondaire</label>
+                <div class="flex items-center gap-3 bg-zinc-50 border border-zinc-100 rounded-2xl px-4 py-3">
                   <input type="color" id="secondary-color-picker" value="{{ program.color_secondary|default:program.color_primary|default:'#3b82f6' }}" oninput="setSecondaryColor(this.value)" class="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-none shrink-0">
                   <div class="flex-1">
-                    <span class="text-[10px] font-bold text-gray-400 uppercase">Code hex</span>
-                    <input type="text" id="secondary-color-hex" value="{{ program.color_secondary|default:program.color_primary|default:'#3b82f6' }}" oninput="setSecondaryColor(this.value)" placeholder="#2563EB" maxlength="7" class="w-full bg-transparent text-base font-mono font-bold text-gray-900 outline-none uppercase">
+                    <span class="text-[10px] font-bold text-zinc-400 uppercase">Code hex</span>
+                    <input type="text" id="secondary-color-hex" value="{{ program.color_secondary|default:program.color_primary|default:'#3b82f6' }}" oninput="setSecondaryColor(this.value)" placeholder="#2563EB" maxlength="7" class="w-full bg-transparent text-base font-mono font-bold text-brand-950 outline-none uppercase">
                   </div>
                 </div>
               </div>
@@ -239,8 +239,8 @@
             <!-- Contrôles de dégradé -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Direction du dégradé</label>
-                <select name="gradient_direction" id="gradient-direction" class="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+                <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Direction du dégradé</label>
+                <select name="gradient_direction" id="gradient-direction" class="w-full px-5 py-4 bg-zinc-50 border border-zinc-100 rounded-2xl text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
                   <option value="135deg" {% if program.gradient_direction|default:'135deg' == '135deg' %}selected{% endif %}>Diagonal (↘)</option>
                   <option value="90deg" {% if program.gradient_direction|default:'135deg' == '90deg' %}selected{% endif %}>Horizontal (→)</option>
                   <option value="180deg" {% if program.gradient_direction|default:'135deg' == '180deg' %}selected{% endif %}>Vertical (↓)</option>
@@ -249,19 +249,19 @@
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Intensité du dégradé</label>
+                <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Intensité du dégradé</label>
                 <input type="range" name="gradient_intensity" id="gradient-intensity" min="0" max="100" value="{{ program.gradient_intensity|default:50 }}" 
-                       class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary"
+                       class="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-primary"
                        oninput="document.getElementById('intensity-value').textContent = this.value + '%'">
-                <div class="text-[10px] text-gray-400 font-medium mt-2">Intensité : <span id="intensity-value">{{ program.gradient_intensity|default:50 }}</span>%</div>
+                <div class="text-[10px] text-zinc-400 font-medium mt-2">Intensité : <span id="intensity-value">{{ program.gradient_intensity|default:50 }}</span>%</div>
               </div>
             </div>
 
             <!-- Contrôles de typographie -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div>
-                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Police du titre</label>
-                <select name="font_family" id="font-family" class="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+                <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Police du titre</label>
+                <select name="font_family" id="font-family" class="w-full px-5 py-4 bg-zinc-50 border border-zinc-100 rounded-2xl text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
                   <option value="sans-serif" {% if program.font_family|default:'sans-serif' == 'sans-serif' %}selected{% endif %}>Sans-serif</option>
                   <option value="serif" {% if program.font_family|default:'sans-serif' == 'serif' %}selected{% endif %}>Serif</option>
                   <option value="monospace" {% if program.font_family|default:'sans-serif' == 'monospace' %}selected{% endif %}>Monospace</option>
@@ -269,16 +269,16 @@
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Taille du texte</label>
-                <select name="font_size" id="font-size" class="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+                <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Taille du texte</label>
+                <select name="font_size" id="font-size" class="w-full px-5 py-4 bg-zinc-50 border border-zinc-100 rounded-2xl text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
                   <option value="small" {% if program.font_size|default:'medium' == 'small' %}selected{% endif %}>Petit</option>
                   <option value="medium" {% if program.font_size|default:'medium' == 'medium' %}selected{% endif %}>Moyen</option>
                   <option value="large" {% if program.font_size|default:'medium' == 'large' %}selected{% endif %}>Grand</option>
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Style du texte</label>
-                <select name="font_style" id="font-style" class="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+                <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-3">Style du texte</label>
+                <select name="font_style" id="font-style" class="w-full px-5 py-4 bg-zinc-50 border border-zinc-100 rounded-2xl text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
                   <option value="normal" {% if program.font_style|default:'normal' == 'normal' %}selected{% endif %}>Normal</option>
                   <option value="italic" {% if program.font_style|default:'normal' == 'italic' %}selected{% endif %}>Italique</option>
                   <option value="bold" {% if program.font_style|default:'normal' == 'bold' %}selected{% endif %}>Gras</option>
@@ -287,28 +287,28 @@
             </div>
 
             <!-- Option couleur unie -->
-            <div class="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border border-gray-100">
+            <div class="flex items-center justify-between p-6 bg-zinc-50 rounded-2xl border border-zinc-100">
               <div>
-                <div class="font-bold text-gray-900 text-sm mb-1">Utiliser une couleur unie</div>
-                <p class="text-[10px] text-gray-400 font-medium tracking-tight">Applique la même couleur partout sur la carte (pas de dégradé)</p>
+                <div class="font-bold text-brand-950 text-sm mb-1">Utiliser une couleur unie</div>
+                <p class="text-[10px] text-zinc-400 font-medium tracking-tight">Applique la même couleur partout sur la carte (pas de dégradé)</p>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" name="color_solid" id="color-solid-toggle" class="sr-only peer" 
                        {% if program.color_primary == program.color_secondary %}checked{% endif %}
                        onchange="toggleSecondaryColor(this.checked)">
-                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                <div class="w-11 h-6 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
 
             <div class="pt-8 border-t border-gray-50">
               <!-- Mode Design Avancé -->
-              <div class="flex items-center justify-between p-6 bg-gray-900 rounded-3xl shadow-xl shadow-gray-900/10 mb-6">
+              <div class="flex items-center justify-between p-6 bg-brand-950 rounded-3xl shadow-xl shadow-gray-900/10 mb-6">
                 <div>
                   <div class="font-bold text-white text-sm mb-1 flex items-center gap-2">
                     <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     Mode Design Avancé (HTML)
                   </div>
-                  <p class="text-[10px] text-gray-400 font-medium">Créez votre propre structure de carte avec du code personnalisé</p>
+                  <p class="text-[10px] text-zinc-400 font-medium">Créez votre propre structure de carte avec du code personnalisé</p>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" name="use_custom_design" id="custom-design-toggle" class="sr-only peer" 
@@ -319,37 +319,37 @@
               </div>
 
               <div id="custom-html-section" class="{% if not program.use_custom_design %}hidden{% endif %} space-y-4 animate-in fade-in slide-in-from-top-2">
-                <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100">
+                <div class="bg-zinc-50 rounded-2xl p-5 border border-zinc-100">
                   <div class="mb-4 flex items-center justify-between">
-                    <label class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Code HTML/CSS personnalisé</label>
+                    <label class="text-[11px] font-bold text-zinc-400 uppercase tracking-widest">Code HTML/CSS personnalisé</label>
                     <div class="text-[10px] text-primary font-bold bg-primary/5 px-2 py-1 rounded-lg">Variables 100% dynamiques</div>
                   </div>
                   
                   <textarea name="custom_html" id="custom-html-input" rows="10" 
                             oninput="updateCardBackground()"
                             placeholder="<div style='background: #000; color: #fff;'>...</div>"
-                            class="w-full bg-white border border-gray-100 rounded-xl p-4 text-xs font-mono text-gray-700 outline-none focus:ring-2 focus:ring-primary/10 transition-all mb-4">{{ program.custom_html }}</textarea>
+                            class="w-full bg-white border border-zinc-100 rounded-xl p-4 text-xs font-mono text-zinc-700 outline-none focus:ring-2 focus:ring-primary/10 transition-all mb-4">{{ program.custom_html }}</textarea>
 
                   <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    <div class="flex flex-col p-2 bg-white rounded-lg border border-gray-100">
+                    <div class="flex flex-col p-2 bg-white rounded-lg border border-zinc-100">
                       <code class="text-primary text-[10px] font-bold mb-1">{name}</code>
-                      <span class="text-[9px] text-gray-400 uppercase">Nom du client</span>
+                      <span class="text-[9px] text-zinc-400 uppercase">Nom du client</span>
                     </div>
-                    <div class="flex flex-col p-2 bg-white rounded-lg border border-gray-100">
+                    <div class="flex flex-col p-2 bg-white rounded-lg border border-zinc-100">
                       <code class="text-primary text-[10px] font-bold mb-1">{balance}</code>
-                      <span class="text-[9px] text-gray-400 uppercase">Tampons actuels</span>
+                      <span class="text-[9px] text-zinc-400 uppercase">Tampons actuels</span>
                     </div>
-                    <div class="flex flex-col p-2 bg-white rounded-lg border border-gray-100">
+                    <div class="flex flex-col p-2 bg-white rounded-lg border border-zinc-100">
                       <code class="text-primary text-[10px] font-bold mb-1">{total}</code>
-                      <span class="text-[9px] text-gray-400 uppercase">Points cumulés</span>
+                      <span class="text-[9px] text-zinc-400 uppercase">Points cumulés</span>
                     </div>
-                    <div class="flex flex-col p-2 bg-white rounded-lg border border-gray-100">
+                    <div class="flex flex-col p-2 bg-white rounded-lg border border-zinc-100">
                       <code class="text-primary text-[10px] font-bold mb-1">{logo}</code>
-                      <span class="text-[9px] text-gray-400 uppercase">URL du logo</span>
+                      <span class="text-[9px] text-zinc-400 uppercase">URL du logo</span>
                     </div>
-                    <div class="flex flex-col p-2 bg-white rounded-lg border border-gray-100">
+                    <div class="flex flex-col p-2 bg-white rounded-lg border border-zinc-100">
                       <code class="text-primary text-[10px] font-bold mb-1">{phone}</code>
-                      <span class="text-[9px] text-gray-400 uppercase">N° de Téléphone</span>
+                      <span class="text-[9px] text-zinc-400 uppercase">N° de Téléphone</span>
                     </div>
                   </div>
                   <!-- Layered approach implemented below -->
@@ -371,43 +371,43 @@
     </div>
 
     <div id="content-partage" class="tab-content hidden">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8 space-y-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-gray-900 mb-1">Lien global d'inscription</h2>
-          <p class="text-xs text-gray-400 font-medium">Un seul lien pour tous vos programmes — le client choisit ceux auxquels il adhère, puis envoie une demande que vous validez.</p>
+          <h2 class="text-xl font-bold text-brand-950 mb-1">Lien global d'inscription</h2>
+          <p class="text-xs text-zinc-400 font-medium">Un seul lien pour tous vos programmes — le client choisit ceux auxquels il adhère, puis envoie une demande que vous validez.</p>
         </div>
         {% if merchant.slug %}
         <div class="flex flex-col sm:flex-row gap-3">
-          <div class="flex-1 bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-sm font-bold text-gray-900 flex items-center justify-between group">
+          <div class="flex-1 bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 flex items-center justify-between group">
             <span id="merchant-share-link-settings" class="truncate pr-4">{{ request.scheme }}://{{ request.get_host }}{% url 'loyalty:merchant_enroll' merchant_slug=merchant.slug %}</span>
           </div>
           <div class="flex gap-2">
             <button type="button" onclick="copyShareLink()" class="px-5 py-4 bg-primary text-white font-bold rounded-2xl transition-all flex items-center gap-2">
               Copier
             </button>
-            <button type="button" onclick="openQrModal()" class="px-5 py-4 bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold rounded-2xl transition-all flex items-center gap-2">
+            <button type="button" onclick="openQrModal()" class="px-5 py-4 bg-zinc-100 hover:bg-zinc-200 text-brand-950 font-bold rounded-2xl transition-all flex items-center gap-2">
               QR Code
             </button>
           </div>
         </div>
-        <p class="text-[10px] text-gray-400 font-medium">Les anciens liens par programme (ex. <code class="bg-gray-100 px-1 rounded">/program/9/join/</code>) redirigent automatiquement vers ce lien.</p>
+        <p class="text-[10px] text-zinc-400 font-medium">Les anciens liens par programme (ex. <code class="bg-zinc-100 px-1 rounded">/program/9/join/</code>) redirigent automatiquement vers ce lien.</p>
         {% else %}
-        <p class="text-sm text-gray-400 font-medium">Configurez votre commerce pour obtenir un lien de partage.</p>
+        <p class="text-sm text-zinc-400 font-medium">Configurez votre commerce pour obtenir un lien de partage.</p>
         {% endif %}
 
-        <div class="pt-6 border-t border-gray-100">
-          <h3 class="text-sm font-black text-gray-900 mb-1">Validation des adhésions</h3>
-          <p class="text-xs text-gray-400 font-medium mb-4">Les demandes via le lien de partage sont toujours en attente de votre approbation avant activation de la carte.</p>
-          <form method="post" class="flex items-center justify-between p-5 bg-gray-50 rounded-2xl border border-gray-100">
+        <div class="pt-6 border-t border-zinc-100">
+          <h3 class="text-sm font-semibold text-brand-950 mb-1">Validation des adhésions</h3>
+          <p class="text-xs text-zinc-400 font-medium mb-4">Les demandes via le lien de partage sont toujours en attente de votre approbation avant activation de la carte.</p>
+          <form method="post" class="flex items-center justify-between p-5 bg-zinc-50 rounded-2xl border border-zinc-100">
             {% csrf_token %}
             <input type="hidden" name="form_type" value="membership">
             <div>
-              <div class="font-bold text-gray-900 text-sm">Validation manuelle (création par le dashboard)</div>
-              <p class="text-[10px] text-gray-400 font-medium mt-1">Appliquée aussi quand vous créez une carte depuis le tableau de bord.</p>
+              <div class="font-bold text-brand-950 text-sm">Validation manuelle (création par le dashboard)</div>
+              <p class="text-[10px] text-zinc-400 font-medium mt-1">Appliquée aussi quand vous créez une carte depuis le tableau de bord.</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" name="require_membership_approval" class="sr-only peer" {% if merchant.require_membership_approval %}checked{% endif %} onchange="this.form.submit()">
-              <div class="w-12 h-6 bg-gray-200 rounded-full peer peer-checked:bg-primary transition-all"></div>
+              <div class="w-12 h-6 bg-zinc-200 rounded-full peer peer-checked:bg-primary transition-all"></div>
               <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow peer-checked:translate-x-6 transition-transform"></div>
             </label>
           </form>
@@ -416,17 +416,17 @@
     </div>
 
     <div id="content-avis" class="tab-content hidden">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
         <div class="mb-8">
-          <h2 class="text-xl font-bold text-gray-900 mb-1">Avis Google</h2>
-          <p class="text-xs text-gray-400 font-medium">Demandez des avis à vos clients fidèles</p>
+          <h2 class="text-xl font-bold text-brand-950 mb-1">Avis Google</h2>
+          <p class="text-xs text-zinc-400 font-medium">Demandez des avis à vos clients fidèles</p>
         </div>
-        <div class="flex items-center justify-between p-6 bg-gray-50 rounded-[2rem] border border-gray-100 mb-8">
+        <div class="flex items-center justify-between p-6 bg-zinc-50 rounded-2xl border border-zinc-100 mb-8">
           <div>
-            <div class="font-bold text-gray-900 text-sm mb-1">Activer les demandes d'avis</div>
-            <p class="text-[10px] text-gray-400 font-medium leading-tight">Envoie un email automatique quand un client atteint la récompense</p>
+            <div class="font-bold text-brand-950 text-sm mb-1">Activer les demandes d'avis</div>
+            <p class="text-[10px] text-zinc-400 font-medium leading-tight">Envoie un email automatique quand un client atteint la récompense</p>
           </div>
-          <div class="w-12 h-6 bg-gray-200 rounded-full relative cursor-pointer shadow-inner">
+          <div class="w-12 h-6 bg-zinc-200 rounded-full relative cursor-pointer shadow-inner">
             <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 shadow-md"></div>
           </div>
         </div>
@@ -454,25 +454,25 @@
     </div>
 
     <div id="content-api" class="tab-content hidden">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
         <div class="mb-8">
-          <h2 class="text-xl font-bold text-gray-900 mb-1">API publique</h2>
-          <p class="text-xs text-gray-400 font-medium">Intégrez Yokalma à votre caisse, CRM ou outils internes</p>
+          <h2 class="text-xl font-bold text-brand-950 mb-1">API publique</h2>
+          <p class="text-xs text-zinc-400 font-medium">Intégrez Yokalma à votre caisse, CRM ou outils internes</p>
         </div>
 
         {% if user.merchant_profile.api_key and user.merchant_profile.api_key_active %}
         <div class="mb-6">
-          <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Votre clé API</label>
+          <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Votre clé API</label>
           <div class="flex gap-2">
             <input type="text" readonly value="{{ user.merchant_profile.api_key }}" id="api-key-field"
-                   class="flex-1 bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4 text-xs font-mono text-gray-700 outline-none">
+                   class="flex-1 bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-xs font-mono text-zinc-700 outline-none">
             <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('api-key-field').value)"
-                    class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl text-xs font-bold text-gray-600 transition-colors">
+                    class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 rounded-xl text-xs font-bold text-zinc-600 transition-colors">
               Copier
             </button>
           </div>
           {% if user.merchant_profile.api_key_last_used %}
-          <p class="mt-2 text-[10px] text-gray-400">Dernière utilisation : {{ user.merchant_profile.api_key_last_used|date:"d/m/Y H:i" }}</p>
+          <p class="mt-2 text-[10px] text-zinc-400">Dernière utilisation : {{ user.merchant_profile.api_key_last_used|date:"d/m/Y H:i" }}</p>
           {% endif %}
         </div>
         <form method="post" class="mb-8">
@@ -492,9 +492,9 @@
         </form>
         {% endif %}
 
-        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 space-y-4">
-          <h4 class="text-xs font-bold text-gray-700 uppercase tracking-widest">Endpoints disponibles</h4>
-          <div class="space-y-2 text-xs font-mono text-gray-600">
+        <div class="bg-zinc-50 rounded-2xl p-6 border border-zinc-100 space-y-4">
+          <h4 class="text-xs font-bold text-zinc-700 uppercase tracking-widest">Endpoints disponibles</h4>
+          <div class="space-y-2 text-xs font-mono text-zinc-600">
             <div><span class="text-emerald-600 font-bold">GET</span> /api/v1/programs/</div>
             <div><span class="text-emerald-600 font-bold">GET</span> /api/v1/customers/?program_id=1</div>
             <div><span class="text-emerald-600 font-bold">GET</span> /api/v1/customers/&lt;token&gt;/</div>
@@ -502,7 +502,7 @@
             <div><span class="text-blue-600 font-bold">POST</span> /api/v1/customers/&lt;token&gt;/stamp/</div>
             <div><span class="text-blue-600 font-bold">POST</span> /api/v1/rewards/&lt;id&gt;/redeem/</div>
           </div>
-          <p class="text-[11px] text-gray-500 pt-2 border-t border-gray-200">
+          <p class="text-[11px] text-zinc-500 pt-2 border-t border-zinc-200">
             Authentification : <code class="bg-white px-1.5 py-0.5 rounded">Authorization: Bearer &lt;clé&gt;</code>
           </p>
         </div>
@@ -510,10 +510,10 @@
     </div>
 
     <div id="content-whatsapp" class="tab-content hidden">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
         <div class="mb-8">
-          <h2 class="text-xl font-bold text-gray-900 mb-1">WhatsApp Business</h2>
-          <p class="text-xs text-gray-400 font-medium">Connectez votre propre numéro pour automatiser vos notifications.</p>
+          <h2 class="text-xl font-bold text-brand-950 mb-1">WhatsApp Business</h2>
+          <p class="text-xs text-zinc-400 font-medium">Connectez votre propre numéro pour automatiser vos notifications.</p>
         </div>
 
         {% if user.merchant_profile.whatsapp_connected %}
@@ -525,27 +525,27 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
               <div>
-                <div class="font-bold text-gray-900 text-sm mb-0.5">WhatsApp Connecté</div>
-                <div class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">+{{ user.merchant_profile.phone }}</div>
+                <div class="font-bold text-brand-950 text-sm mb-0.5">WhatsApp Connecté</div>
+                <div class="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">+{{ user.merchant_profile.phone }}</div>
               </div>
             </div>
-            <span class="px-3 py-1 bg-green-500 text-white text-[10px] font-black rounded-lg uppercase">Actif</span>
+            <span class="px-3 py-1 bg-green-500 text-white text-[10px] font-semibold rounded-lg uppercase">Actif</span>
           </div>
 
           <!-- Toggle Notifications -->
-          <div class="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border border-gray-100">
+          <div class="flex items-center justify-between p-6 bg-zinc-50 rounded-2xl border border-zinc-100">
             <div>
-              <div class="font-bold text-gray-900 text-sm mb-1">Notifications automatiques</div>
-              <p class="text-[10px] text-gray-400 font-medium">Message automatique après chaque ajout de tampon</p>
+              <div class="font-bold text-brand-950 text-sm mb-1">Notifications automatiques</div>
+              <p class="text-[10px] text-zinc-400 font-medium">Message automatique après chaque ajout de tampon</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" id="whatsapp-toggle" class="sr-only peer" {% if user.merchant_profile.whatsapp_enabled %}checked{% endif %} onchange="toggleNotifications(this.checked)">
-              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+              <div class="w-11 h-6 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
             </label>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <button onclick="startConnection()" type="button" class="p-4 rounded-xl border border-gray-100 bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold text-xs transition-all flex items-center justify-center gap-2">
+            <button onclick="startConnection()" type="button" class="p-4 rounded-xl border border-zinc-100 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 font-bold text-xs transition-all flex items-center justify-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Reconnecter
             </button>
@@ -561,15 +561,15 @@
         {% else %}
         <!-- ❌ Not Connected State -->
         <div id="wa-connect-section" class="space-y-6">
-          <div class="p-4 bg-gray-50 border border-gray-100 rounded-2xl flex items-center gap-3">
+          <div class="p-4 bg-zinc-50 border border-zinc-100 rounded-2xl flex items-center gap-3">
              <div class="w-10 h-10 rounded-xl bg-blue-50/50 border border-blue-100 flex items-center justify-center text-blue-500">
                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
              </div>
              <div>
                <div class="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-0.5">Numéro du profil</div>
-               <div class="text-base font-black text-gray-900">+{{ user.merchant_profile.phone }}</div>
+               <div class="text-base font-semibold text-brand-950">+{{ user.merchant_profile.phone }}</div>
              </div>
-             <a href="{% url 'dashboard:account' %}?tab=profil" class="ml-auto px-4 py-2 bg-white border border-gray-100 text-gray-900 text-[10px] font-bold rounded-xl hover:bg-gray-50 transition-all">Modifier</a>
+             <a href="{% url 'dashboard:account' %}?tab=profil" class="ml-auto px-4 py-2 bg-white border border-zinc-100 text-brand-950 text-[10px] font-bold rounded-xl hover:bg-zinc-50 transition-all">Modifier</a>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -578,42 +578,42 @@
               <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center mb-4">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div class="font-bold text-gray-900 text-sm mb-1">Via QR Code</div>
-              <p class="text-[10px] text-gray-400 font-medium leading-relaxed">Pour une connexion rapide sur ordinateur</p>
+              <div class="font-bold text-brand-950 text-sm mb-1">Via QR Code</div>
+              <p class="text-[10px] text-zinc-400 font-medium leading-relaxed">Pour une connexion rapide sur ordinateur</p>
             </button>
 
             <!-- Pairing Mode Card -->
-            <button onclick="startPairingCode()" type="button" class="p-6 rounded-2xl border-2 border-gray-100 hover:border-gray-200 bg-white text-left transition-all group">
-              <div class="w-10 h-10 rounded-xl bg-gray-50 group-hover:bg-gray-100 text-gray-400 flex items-center justify-center mb-4">
+            <button onclick="startPairingCode()" type="button" class="p-6 rounded-2xl border-2 border-zinc-100 hover:border-zinc-200 bg-white text-left transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-zinc-50 group-hover:bg-zinc-100 text-zinc-400 flex items-center justify-center mb-4">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div class="font-bold text-gray-400 group-hover:text-gray-900 text-sm mb-1">Sur Mobile (Code)</div>
-              <p class="text-[10px] text-gray-400 font-medium leading-relaxed">Utiliser un code d'appairage à 8 chiffres</p>
+              <div class="font-bold text-zinc-400 group-hover:text-brand-950 text-sm mb-1">Sur Mobile (Code)</div>
+              <p class="text-[10px] text-zinc-400 font-medium leading-relaxed">Utiliser un code d'appairage à 8 chiffres</p>
             </button>
           </div>
         </div>
 
         <!-- Connection View -->
-        <div id="wa-qr-section" class="hidden mt-8 text-center bg-gray-50/50 rounded-3xl p-8 border border-gray-50">
-            <div id="wa-status-bar" class="p-3 bg-white border border-gray-100 rounded-xl flex items-center justify-center gap-2 mb-6 max-w-xs mx-auto">
+        <div id="wa-qr-section" class="hidden mt-8 text-center bg-zinc-50/50 rounded-3xl p-8 border border-gray-50">
+            <div id="wa-status-bar" class="p-3 bg-white border border-zinc-100 rounded-xl flex items-center justify-center gap-2 mb-6 max-w-xs mx-auto">
               <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
               <span class="text-[10px] text-blue-700 font-bold uppercase tracking-wider" id="wa-status-text">Initialisation...</span>
             </div>
 
-            <div id="wa-qr-container" class="relative inline-block p-6 bg-white border border-gray-100 rounded-3xl shadow-xl shadow-gray-200/20 min-h-[240px] min-w-[240px]">
+            <div id="wa-qr-container" class="relative inline-block p-6 bg-white border border-zinc-100 rounded-3xl shadow-xl shadow-gray-200/20 min-h-[240px] min-w-[240px]">
                 <div id="wa-qr-loading" class="absolute inset-0 flex flex-col items-center justify-center">
                     <div class="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mb-2"></div>
-                    <p class="text-[10px] text-gray-400 font-bold">Chargement...</p>
+                    <p class="text-[10px] text-zinc-400 font-bold">Chargement...</p>
                 </div>
                 <img id="wa-qr-image" class="hidden w-48 h-48 mx-auto rounded-xl" src="" alt="QR">
 
                 <div id="wa-pairing-container" class="hidden py-6 px-2 w-full max-w-full overflow-hidden">
-                    <div class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-4">Code d'appairage</div>
+                    <div class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-4">Code d'appairage</div>
                     
                     <div class="relative w-full max-w-full">
-                        <div id="wa-pairing-code" class="text-xl sm:text-3xl font-black text-primary tracking-normal sm:tracking-[0.2em] font-mono py-4 sm:py-5 px-4 sm:px-6 bg-primary/5 rounded-2xl border-2 border-primary/10 inline-block shadow-inner max-w-full break-all"></div>
+                        <div id="wa-pairing-code" class="text-xl sm:text-3xl font-semibold text-primary tracking-normal sm:tracking-[0.2em] font-mono py-4 sm:py-5 px-4 sm:px-6 bg-primary/5 rounded-2xl border-2 border-primary/10 inline-block shadow-inner max-w-full break-all"></div>
                         
-                        <button onclick="copyPairingCode(event)" class="mt-4 flex items-center gap-2 mx-auto px-4 py-2 bg-white border border-gray-100 rounded-xl text-[10px] font-bold text-gray-500 hover:bg-gray-50 transition-all shadow-sm">
+                        <button onclick="copyPairingCode(event)" class="mt-4 flex items-center gap-2 mx-auto px-4 py-2 bg-white border border-zinc-100 rounded-xl text-[10px] font-bold text-zinc-500 hover:bg-zinc-50 transition-all shadow-sm">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             Copier le code
                         </button>
@@ -622,47 +622,47 @@
                     <div class="mt-8 space-y-4 text-left max-w-[280px] mx-auto px-4">
                         <div class="flex items-start gap-3">
                             <span class="w-5 h-5 rounded-md bg-primary text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">1</span>
-                            <p class="text-[10px] font-bold text-gray-500 leading-tight">Ouvrez WhatsApp > Réglages > Appareils liés > Lier un appareil</p>
+                            <p class="text-[10px] font-bold text-zinc-500 leading-tight">Ouvrez WhatsApp > Réglages > Appareils liés > Lier un appareil</p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="w-5 h-5 rounded-md bg-primary text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">2</span>
-                            <p class="text-[10px] font-bold text-gray-500 leading-tight">Cliquez sur <span class="text-primary">"Lier avec le numéro de téléphone plutôt"</span> en bas de votre écran</p>
+                            <p class="text-[10px] font-bold text-zinc-500 leading-tight">Cliquez sur <span class="text-primary">"Lier avec le numéro de téléphone plutôt"</span> en bas de votre écran</p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="w-5 h-5 rounded-md bg-primary text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">3</span>
-                            <p class="text-[10px] font-bold text-gray-500 leading-tight">Saisissez le code ci-dessus sur votre téléphone</p>
+                            <p class="text-[10px] font-bold text-zinc-500 leading-tight">Saisissez le code ci-dessus sur votre téléphone</p>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="mt-6">
-                <button onclick="location.reload()" class="text-[10px] font-bold text-gray-400 hover:text-gray-600 px-6 py-2 bg-white rounded-full border border-gray-100">Annuler</button>
+                <button onclick="location.reload()" class="text-[10px] font-bold text-zinc-400 hover:text-zinc-600 px-6 py-2 bg-white rounded-full border border-zinc-100">Annuler</button>
             </div>
         </div>
         {% endif %}
 
         <!-- How it works -->
-        <div class="mt-8 bg-gray-50 rounded-2xl p-5 border border-gray-100">
-          <h4 class="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-4">Comment ça marche ?</h4>
+        <div class="mt-8 bg-zinc-50 rounded-2xl p-5 border border-zinc-100">
+          <h4 class="text-[11px] font-bold text-zinc-500 uppercase tracking-widest mb-4">Comment ça marche ?</h4>
           <ol class="space-y-3">
             <li class="flex items-start gap-3">
               <span class="w-5 h-5 rounded-md bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
-              <p class="text-[11px] text-gray-500 font-medium leading-relaxed">Cliquez sur "Connecter mon WhatsApp" pour générer un QR code</p>
+              <p class="text-[11px] text-zinc-500 font-medium leading-relaxed">Cliquez sur "Connecter mon WhatsApp" pour générer un QR code</p>
             </li>
             <li class="flex items-start gap-3">
               <span class="w-5 h-5 rounded-md bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
-              <p class="text-[11px] text-gray-500 font-medium leading-relaxed">Scannez-le avec votre téléphone via WhatsApp → Appareils liés</p>
+              <p class="text-[11px] text-zinc-500 font-medium leading-relaxed">Scannez-le avec votre téléphone via WhatsApp → Appareils liés</p>
             </li>
             <li class="flex items-start gap-3">
               <span class="w-5 h-5 rounded-md bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
-              <p class="text-[11px] text-gray-500 font-medium leading-relaxed">C'est tout ! Vos clients recevront désormais les notifications depuis votre numéro</p>
+              <p class="text-[11px] text-zinc-500 font-medium leading-relaxed">C'est tout ! Vos clients recevront désormais les notifications depuis votre numéro</p>
             </li>
           </ol>
         </div>
 
         <!-- Advanced Configuration -->
-        <div class="mt-8 pt-8 border-t border-gray-100">
-          <button onclick="document.getElementById('wa-advanced-config').classList.toggle('hidden')" class="text-[10px] font-bold text-gray-400 hover:text-gray-600 flex items-center gap-2 uppercase tracking-widest">
+        <div class="mt-8 pt-8 border-t border-zinc-100">
+          <button onclick="document.getElementById('wa-advanced-config').classList.toggle('hidden')" class="text-[10px] font-bold text-zinc-400 hover:text-zinc-600 flex items-center gap-2 uppercase tracking-widest">
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Configuration Avancée
           </button>
@@ -672,18 +672,18 @@
               {% csrf_token %}
               <div class="grid grid-cols-1 gap-6">
                 <div>
-                  <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">URL du Gateway</label>
-                  <input type="url" name="whatsapp_api_url" value="{{ user.merchant_profile.whatsapp_api_url|default:'' }}" placeholder="http://195.35.2.116:8095" class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl text-gray-900 text-xs focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                  <label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2">URL du Gateway</label>
+                  <input type="url" name="whatsapp_api_url" value="{{ user.merchant_profile.whatsapp_api_url|default:'' }}" placeholder="http://195.35.2.116:8095" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-100 rounded-xl text-brand-950 text-xs focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Clé API (Token Global)</label>
-                  <input type="text" name="whatsapp_api_key" value="{{ user.merchant_profile.whatsapp_api_key|default:'' }}" placeholder="yokalma_token_..." class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl text-gray-900 text-xs focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                  <label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Clé API (Token Global)</label>
+                  <input type="text" name="whatsapp_api_key" value="{{ user.merchant_profile.whatsapp_api_key|default:'' }}" placeholder="yokalma_token_..." class="w-full px-4 py-3 bg-zinc-50 border border-zinc-100 rounded-xl text-brand-950 text-xs focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">ID Instance Actuelle</label>
-                  <input type="text" readonly value="{{ user.merchant_profile.whatsapp_instance_id|default:'Non généré' }}" class="w-full px-4 py-3 bg-gray-100 border border-gray-100 rounded-xl text-gray-400 text-xs cursor-not-allowed">
+                  <label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2">ID Instance Actuelle</label>
+                  <input type="text" readonly value="{{ user.merchant_profile.whatsapp_instance_id|default:'Non généré' }}" class="w-full px-4 py-3 bg-zinc-100 border border-zinc-100 rounded-xl text-zinc-400 text-xs cursor-not-allowed">
                 </div>
-                <button type="submit" class="w-full py-4 bg-gray-900 text-white text-xs font-bold rounded-xl hover:bg-black transition-all">
+                <button type="submit" class="w-full py-4 bg-brand-950 text-white text-xs font-bold rounded-xl hover:bg-black transition-all">
                   Enregistrer les paramètres
                 </button>
               </div>
@@ -694,10 +694,10 @@
     </div>
 
     <div id="content-equipe" class="tab-content hidden">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
         <div class="mb-8">
-          <h2 class="text-xl font-bold text-gray-900 mb-1">Équipe</h2>
-          <p class="text-xs text-gray-400 font-medium">Gérez les accès de votre équipe</p>
+          <h2 class="text-xl font-bold text-brand-950 mb-1">Équipe</h2>
+          <p class="text-xs text-zinc-400 font-medium">Gérez les accès de votre équipe</p>
         </div>
 
         <!-- Invite Form -->
@@ -705,8 +705,8 @@
           {% csrf_token %}
           <div class="flex gap-3">
             <input type="email" name="email" required placeholder="email@exemple.com"
-                   class="flex-1 bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
-            <select name="role" class="bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+                   class="flex-1 bg-zinc-50 border border-zinc-100 rounded-xl px-4 py-3 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
+            <select name="role" class="bg-zinc-50 border border-zinc-100 rounded-xl px-4 py-3 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
               <option value="member">💳 Membre</option>
               <option value="admin">👑 Administrateur</option>
             </select>
@@ -719,14 +719,14 @@
         <!-- Team Members List -->
         <div class="space-y-3">
           {% for member in team_members %}
-          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-100">
+          <div class="flex items-center justify-between p-4 bg-zinc-50 rounded-xl border border-zinc-100">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">
                 {{ member.email|first|upper }}
               </div>
               <div>
-                <div class="font-bold text-gray-900 text-sm">{{ member.email }}</div>
-                <div class="text-[10px] text-gray-400 font-bold uppercase">
+                <div class="font-bold text-brand-950 text-sm">{{ member.email }}</div>
+                <div class="text-[10px] text-zinc-400 font-bold uppercase">
                   {% if member.role == 'admin' %}Administrateur{% else %}Membre{% endif %}
                 </div>
               </div>
@@ -755,7 +755,7 @@
             </div>
           </div>
           {% empty %}
-          <div class="text-center py-8 text-gray-400 text-sm">
+          <div class="text-center py-8 text-zinc-400 text-sm">
             Aucun membre d'équipe. Invitez des collaborateurs pour commencer.
           </div>
           {% endfor %}
@@ -764,18 +764,18 @@
     </div>
 
     <div id="content-locations" class="tab-content hidden">
-      <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+      <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
         <div class="mb-8 flex justify-between items-center">
           <div>
-            <h2 class="text-xl font-bold text-gray-900 mb-1">Points de vente</h2>
-            <p class="text-xs text-gray-400 font-medium">Gérez vos différents points de vente</p>
+            <h2 class="text-xl font-bold text-brand-950 mb-1">Points de vente</h2>
+            <p class="text-xs text-zinc-400 font-medium">Gérez vos différents points de vente</p>
           </div>
           <a href="{% url 'dashboard:locations' %}" class="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary/90 transition-all">
             Gérer les points de vente
           </a>
         </div>
 
-        <div class="text-center py-8 text-gray-400 text-sm">
+        <div class="text-center py-8 text-zinc-400 text-sm">
           <p>Accédez à la gestion complète de vos points de vente</p>
           <a href="{% url 'dashboard:locations' %}" class="inline-block mt-4 text-primary font-bold hover:underline">
             Aller à la page de gestion →
@@ -787,14 +787,14 @@
 
   <!-- Right Side: Live Preview -->
   <div class="lg:col-span-5 lg:sticky lg:top-8">
-    <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8">
+    <div class="bg-white rounded-2xl border border-zinc-100 shadow-sm p-8">
       <div class="mb-8">
-        <h2 class="text-xl font-bold text-gray-900 mb-1">Aperçu de la carte</h2>
-        <p class="text-xs text-gray-400 font-medium">Visualisation en temps réel</p>
+        <h2 class="text-xl font-bold text-brand-950 mb-1">Aperçu de la carte</h2>
+        <p class="text-xs text-zinc-400 font-medium">Visualisation en temps réel</p>
       </div>
 
       <!-- Preview Card - New Design -->
-      <div id="preview-card" class="relative w-full aspect-[5/3] rounded-[2rem] p-7 flex flex-col text-white overflow-hidden shadow-[0_30px_80px_-20px_rgba(15,23,42,0.5)] ring-1 ring-white/10 transition-all duration-300"
+      <div id="preview-card" class="relative w-full aspect-[5/3] rounded-2xl p-7 flex flex-col text-white overflow-hidden shadow-[0_30px_80px_-20px_rgba(15,23,42,0.5)] ring-1 ring-white/10 transition-all duration-300"
            style="background: radial-gradient(120% 120% at 0% 0%, {{ program.color_secondary|default:program.color_primary|default:'#f59e0b' }}22 0%, transparent 45%), radial-gradient(120% 120% at 100% 100%, {{ program.color_secondary|default:program.color_primary|default:'#f59e0b' }}18 0%, transparent 50%), linear-gradient(135deg, {{ program.color_primary|default:'#0f172a' }} 0%, #1e293b 100%);">
         
         <!-- Decorative gloss -->
@@ -812,7 +812,7 @@
                 {% if user.merchant_profile.logo %}
                   <img id="logo-preview" src="{{ user.merchant_profile.logo.url }}" class="w-full h-full object-contain">
                 {% else %}
-                  <span id="logo-initial" class="text-5xl font-black tracking-tight" style="color: {{ program.color_primary|default:'#0f172a' }}">
+                  <span id="logo-initial" class="text-5xl font-semibold tracking-tight" style="color: {{ program.color_primary|default:'#0f172a' }}">
                     {{ user.merchant_profile.business_name|first }}
                   </span>
                 {% endif %}
@@ -861,15 +861,15 @@
       </div>
 
       <div class="mt-8 space-y-4">
-        <div class="flex items-center gap-4 text-gray-500 font-medium">
-          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="flex items-center gap-4 text-zinc-500 font-medium">
+          <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="text-xs">Optimisé pour Google Wallet</span>
         </div>
-        <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 flex items-center gap-3">
+        <div class="p-4 bg-zinc-50 rounded-2xl border border-zinc-100 flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-green-50 text-green-500 flex items-center justify-center">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <p class="text-[10px] text-gray-400 font-bold uppercase leading-tight italic">Chaque modification est disponible instantanément pour vos clients.</p>
+          <p class="text-[10px] text-zinc-400 font-bold uppercase leading-tight italic">Chaque modification est disponible instantanément pour vos clients.</p>
         </div>
       </div>
     </div>
@@ -907,7 +907,7 @@ function showToast(message, type = 'success') {
     toast.className = `fixed bottom-8 left-1/2 -translate-x-1/2 px-6 py-3 rounded-2xl shadow-2xl z-[100] font-bold text-sm transition-all duration-300 translate-y-20 flex items-center gap-3`;
     
     if (type === 'success') {
-        toast.classList.add('bg-gray-900', 'text-white');
+        toast.classList.add('bg-brand-950', 'text-white');
         toast.innerHTML = `<svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="3"/></svg>${message}`;
     } else {
         toast.classList.add('bg-red-600', 'text-white');
@@ -1190,10 +1190,10 @@ function copyPairingCode(e) {
         const btn = e.target.closest('button');
         const orig = btn.innerHTML;
         btn.innerHTML = '<svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="3"/></svg> Copié !';
-        btn.classList.replace('text-gray-500', 'text-green-600');
+        btn.classList.replace('text-zinc-500', 'text-green-600');
         setTimeout(() => {
             btn.innerHTML = orig;
-            btn.classList.replace('text-green-600', 'text-gray-500');
+            btn.classList.replace('text-green-600', 'text-zinc-500');
         }, 2000);
     });
 }

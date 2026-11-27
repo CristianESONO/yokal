@@ -8,7 +8,7 @@
 <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white">
   
   <!-- Left Side: Card Preview -->
-  <div class="hidden lg:flex flex-col px-10 py-12 bg-slate-900 relative overflow-hidden">
+  <div class="hidden lg:flex flex-col px-10 py-12 bg-brand-950 relative overflow-hidden">
     <!-- Branding -->
     <div class="relative z-10 mb-8">
       <div class="bg-white rounded-xl px-4 py-2 inline-flex">
@@ -99,50 +99,50 @@
   <!-- Right Side: Wizard Form -->
   <div class="flex flex-col bg-white">
     <!-- Top Nav (Mobile & Login Link) -->
-    <div class="flex items-center justify-between px-8 py-6 border-b border-gray-100">
+    <div class="flex items-center justify-between px-8 py-6 border-b border-zinc-100">
       <div class="lg:hidden">
         {% include 'partials/brand_logo.html' with height=32 %}
       </div>
       <div class="hidden lg:block"></div> <!-- Spacer for flex-between -->
-      <a href="{% url 'accounts:login' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Déjà un compte ?</a>
+      <a href="{% url 'accounts:login' %}" class="text-sm font-medium text-zinc-600 hover:text-brand-950 transition-colors">Déjà un compte ?</a>
     </div>
     
     <!-- Wizard Steps Indicator -->
-    <div class="px-8 py-6 border-b border-gray-100 bg-gray-50/50">
+    <div class="px-8 py-6 border-b border-zinc-100 bg-zinc-50/50">
       <div class="flex items-center justify-center max-w-lg mx-auto">
         <!-- Step 1 -->
         <div class="flex flex-col items-center">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all {% if step == '1' %}bg-gray-900 text-white shadow-md{% elif step|floatformat > 1 %}bg-primary text-white shadow-md{% else %}bg-gray-100 text-gray-400{% endif %}">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all {% if step == '1' %}bg-brand-950 text-white shadow-md{% elif step|floatformat > 1 %}bg-primary text-white shadow-md{% else %}bg-zinc-100 text-zinc-400{% endif %}">
             {% if step|floatformat > 1 %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>{% else %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{% endif %}
           </div>
-          <span class="text-xs font-semibold mt-2 {% if step == '1' %}text-gray-900{% elif step|floatformat > 1 %}text-primary{% else %}text-gray-400{% endif %}">Compte</span>
+          <span class="text-xs font-semibold mt-2 {% if step == '1' %}text-brand-950{% elif step|floatformat > 1 %}text-primary{% else %}text-zinc-400{% endif %}">Compte</span>
         </div>
-        <div class="w-12 h-0.5 mx-2 {% if step|floatformat > 1 %}bg-primary{% else %}bg-gray-200{% endif %}"></div>
+        <div class="w-12 h-0.5 mx-2 {% if step|floatformat > 1 %}bg-primary{% else %}bg-zinc-200{% endif %}"></div>
         
         <!-- Step 2 -->
         <div class="flex flex-col items-center">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all {% if step == '2' %}bg-gray-900 text-white shadow-md{% elif step|floatformat > 2 %}bg-primary text-white shadow-md{% else %}bg-gray-100 text-gray-400{% endif %}">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all {% if step == '2' %}bg-brand-950 text-white shadow-md{% elif step|floatformat > 2 %}bg-primary text-white shadow-md{% else %}bg-zinc-100 text-zinc-400{% endif %}">
             {% if step|floatformat > 2 %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>{% else %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>{% endif %}
           </div>
-          <span class="text-xs font-semibold mt-2 {% if step == '2' %}text-gray-900{% elif step|floatformat > 2 %}text-primary{% else %}text-gray-400{% endif %}">Commerce</span>
+          <span class="text-xs font-semibold mt-2 {% if step == '2' %}text-brand-950{% elif step|floatformat > 2 %}text-primary{% else %}text-zinc-400{% endif %}">Commerce</span>
         </div>
-        <div class="w-12 h-0.5 mx-2 {% if step|floatformat > 2 %}bg-primary{% else %}bg-gray-200{% endif %}"></div>
+        <div class="w-12 h-0.5 mx-2 {% if step|floatformat > 2 %}bg-primary{% else %}bg-zinc-200{% endif %}"></div>
 
         <!-- Step 3 -->
         <div class="flex flex-col items-center">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all {% if step == '3' %}bg-gray-900 text-white shadow-md{% elif step|floatformat > 3 %}bg-primary text-white shadow-md{% else %}bg-gray-100 text-gray-400{% endif %}">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all {% if step == '3' %}bg-brand-950 text-white shadow-md{% elif step|floatformat > 3 %}bg-primary text-white shadow-md{% else %}bg-zinc-100 text-zinc-400{% endif %}">
             {% if step|floatformat > 3 %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>{% else %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>{% endif %}
           </div>
-          <span class="text-xs font-semibold mt-2 {% if step == '3' %}text-gray-900{% elif step|floatformat > 3 %}text-primary{% else %}text-gray-400{% endif %}">Programme</span>
+          <span class="text-xs font-semibold mt-2 {% if step == '3' %}text-brand-950{% elif step|floatformat > 3 %}text-primary{% else %}text-zinc-400{% endif %}">Programme</span>
         </div>
-        <div class="w-12 h-0.5 mx-2 {% if step|floatformat > 3 %}bg-primary{% else %}bg-gray-200{% endif %}"></div>
+        <div class="w-12 h-0.5 mx-2 {% if step|floatformat > 3 %}bg-primary{% else %}bg-zinc-200{% endif %}"></div>
 
         <!-- Step 4 -->
         <div class="flex flex-col items-center">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all {% if step == '4' %}bg-gray-900 text-white shadow-md{% else %}bg-gray-100 text-gray-400{% endif %}">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all {% if step == '4' %}bg-brand-950 text-white shadow-md{% else %}bg-zinc-100 text-zinc-400{% endif %}">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
           </div>
-          <span class="text-xs font-semibold mt-2 {% if step == '4' %}text-gray-900{% else %}text-gray-400{% endif %}">Design</span>
+          <span class="text-xs font-semibold mt-2 {% if step == '4' %}text-brand-950{% else %}text-zinc-400{% endif %}">Design</span>
         </div>
       </div>
     </div>
@@ -152,17 +152,17 @@
       <div class="w-full max-w-lg">
         <div class="mb-10">
           {% if step == '1' %}
-          <h2 class="text-3xl font-bold text-gray-900 mb-2">Créez votre compte</h2>
-          <p class="text-gray-500">Entrez vos informations personnelles pour débuter</p>
+          <h2 class="text-3xl font-bold text-brand-950 mb-2">Créez votre compte</h2>
+          <p class="text-zinc-500">Entrez vos informations personnelles pour débuter</p>
           {% elif step == '2' %}
-          <h2 class="text-3xl font-bold text-gray-900 mb-2">Votre commerce</h2>
-          <p class="text-gray-500">Renseignez les informations de votre entreprise</p>
+          <h2 class="text-3xl font-bold text-brand-950 mb-2">Votre commerce</h2>
+          <p class="text-zinc-500">Renseignez les informations de votre entreprise</p>
           {% elif step == '3' %}
-          <h2 class="text-3xl font-bold text-gray-900 mb-2">Votre programme</h2>
-          <p class="text-gray-500">Choisissez la structure de fidélité adaptée à vos clients</p>
+          <h2 class="text-3xl font-bold text-brand-950 mb-2">Votre programme</h2>
+          <p class="text-zinc-500">Choisissez la structure de fidélité adaptée à vos clients</p>
           {% elif step == '4' %}
-          <h2 class="text-3xl font-bold text-gray-900 mb-2">Design</h2>
-          <p class="text-gray-500">Personnalisez l'apparence de la carte à vos couleurs</p>
+          <h2 class="text-3xl font-bold text-brand-950 mb-2">Design</h2>
+          <p class="text-zinc-500">Personnalisez l'apparence de la carte à vos couleurs</p>
           {% endif %}
         </div>
         
@@ -172,28 +172,28 @@
           {% if step == '3' %}
           <!-- Templates Selection -->
           <div class="flex flex-col gap-2 mb-6">
-            <label class="text-sm font-semibold text-gray-900">Démarrer avec un modèle (Optionnel)</label>
-            <p class="text-xs text-gray-500">Choisissez un modèle pré-configuré pour votre secteur d'activité</p>
+            <label class="text-sm font-semibold text-brand-950">Démarrer avec un modèle (Optionnel)</label>
+            <p class="text-xs text-zinc-500">Choisissez un modèle pré-configuré pour votre secteur d'activité</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="signup-templates-container">
-              <div class="text-gray-400 text-xs py-2">Chargement des modèles...</div>
+              <div class="text-zinc-400 text-xs py-2">Chargement des modèles...</div>
             </div>
           </div>
 
           <!-- Program Type Selector -->
           <div class="flex flex-col gap-2">
-            <label class="text-sm font-semibold text-gray-900">Type de programme</label>
+            <label class="text-sm font-semibold text-brand-950">Type de programme</label>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="border-2 rounded-xl p-4 cursor-pointer transition-all hover:border-primary hover:bg-primary/5 program-type-card {% if wizard_data.program.program_type == 'stamps' or not wizard_data.program.program_type %}border-primary bg-primary/5 shadow-sm{% else %}border-gray-200{% endif %}" onclick="selectProgramType('stamps')">
-                <div class="font-bold text-gray-900 mb-1 text-sm">Tampons</div>
-                <div class="text-xs text-gray-500">{{ wizard_data.program.stamps_needed|default:10 }} tampons = 1 récompense</div>
+              <div class="border-2 rounded-xl p-4 cursor-pointer transition-all hover:border-primary hover:bg-primary/5 program-type-card {% if wizard_data.program.program_type == 'stamps' or not wizard_data.program.program_type %}border-primary bg-primary/5 shadow-sm{% else %}border-zinc-200{% endif %}" onclick="selectProgramType('stamps')">
+                <div class="font-bold text-brand-950 mb-1 text-sm">Tampons</div>
+                <div class="text-xs text-zinc-500">{{ wizard_data.program.stamps_needed|default:10 }} tampons = 1 récompense</div>
               </div>
-              <div class="border-2 rounded-xl p-4 cursor-pointer transition-all hover:border-primary hover:bg-primary/5 program-type-card {% if wizard_data.program.program_type == 'points' %}border-primary bg-primary/5 shadow-sm{% else %}border-gray-200{% endif %}" onclick="selectProgramType('points')">
-                <div class="font-bold text-gray-900 mb-1 text-sm">Points</div>
-                <div class="text-xs text-gray-500">Cumul de points flexible</div>
+              <div class="border-2 rounded-xl p-4 cursor-pointer transition-all hover:border-primary hover:bg-primary/5 program-type-card {% if wizard_data.program.program_type == 'points' %}border-primary bg-primary/5 shadow-sm{% else %}border-zinc-200{% endif %}" onclick="selectProgramType('points')">
+                <div class="font-bold text-brand-950 mb-1 text-sm">Points</div>
+                <div class="text-xs text-zinc-500">Cumul de points flexible</div>
               </div>
-              <div class="border-2 rounded-xl p-4 cursor-pointer transition-all hover:border-primary hover:bg-primary/5 program-type-card {% if wizard_data.program.program_type == 'spend' %}border-primary bg-primary/5 shadow-sm{% else %}border-gray-200{% endif %}" onclick="selectProgramType('spend')">
-                <div class="font-bold text-gray-900 mb-1 text-sm">Dépenses</div>
-                <div class="text-xs text-gray-500">Cumul de FCFA dépensés</div>
+              <div class="border-2 rounded-xl p-4 cursor-pointer transition-all hover:border-primary hover:bg-primary/5 program-type-card {% if wizard_data.program.program_type == 'spend' %}border-primary bg-primary/5 shadow-sm{% else %}border-zinc-200{% endif %}" onclick="selectProgramType('spend')">
+                <div class="font-bold text-brand-950 mb-1 text-sm">Dépenses</div>
+                <div class="text-xs text-zinc-500">Cumul de FCFA dépensés</div>
               </div>
             </div>
             <input type="hidden" name="program_type" id="program_type" value="{{ wizard_data.program.program_type|default:'stamps' }}">
@@ -219,16 +219,16 @@
             {% endif %}
             
               {% if not step == '3' or field.name != 'program_type' %}
-              <label class="text-sm font-semibold text-gray-900">{{ field.label }}</label>
+              <label class="text-sm font-semibold text-brand-950">{{ field.label }}</label>
               <div class="relative flex items-center">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-400">
                   {% if 'email' in field.name %}<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" stroke-width="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" stroke-width="2"/></svg>
                   {% elif 'password' in field.name %}<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2"/></svg>
                   {% elif 'phone' in field.name %}<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-width="2"/></svg>
                   {% else %}<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" stroke-width="2"/><circle cx="12" cy="7" r="4" stroke-width="2"/></svg>{% endif %}
                 </div>
                 <input type="{% if field.field.widget.input_type %}{{ field.field.widget.input_type }}{% else %}text{% endif %}" name="{{ field.html_name }}" value="{{ field.value|default:'' }}"
-                       class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none text-sm text-gray-900 bg-transparent placeholder-gray-400"
+                       class="w-full pl-10 pr-4 py-3 rounded-xl border border-zinc-200 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none text-sm text-brand-950 bg-transparent placeholder-gray-400"
                        placeholder="{{ field.label }}" {% if field.field.required %}required{% endif %}
                        {% if 'business_name' in field.name %}id="business-name-input"{% endif %}
                        {% if 'stamps_needed' in field.name %}id="stamps-needed-input"{% endif %}
@@ -237,7 +237,7 @@
                        {% if 'spend_threshold' in field.name %}id="spend-threshold-input"{% endif %}>
               </div>
               {% if field.errors %}<div class="text-xs text-red-500 mt-1">{{ field.errors|join:', ' }}</div>{% endif %}
-              {% if field.help_text %}<div class="text-xs text-gray-500 mt-1">{{ field.help_text }}</div>{% endif %}
+              {% if field.help_text %}<div class="text-xs text-zinc-500 mt-1">{{ field.help_text }}</div>{% endif %}
               {% endif %} <!-- end field check -->
             </div>
             {% endif %}
@@ -245,13 +245,13 @@
           
           {% if step == '3' %}
             <!-- Dynamic Rewards Container -->
-            <div id="dynamic-rewards-section" style="{% if wizard_data.program.program_type != 'points' %}display:none;{% else %}display:block;{% endif %}" class="mt-6 pt-6 border-t border-gray-100">
+            <div id="dynamic-rewards-section" style="{% if wizard_data.program.program_type != 'points' %}display:none;{% else %}display:block;{% endif %}" class="mt-6 pt-6 border-t border-zinc-100">
               <div class="flex justify-between items-center mb-4">
                 <div>
-                  <h3 class="text-sm font-semibold text-gray-900">Paliers de récompenses</h3>
-                  <p class="text-xs text-gray-500">Configurez les cadeaux selon les points (le 1er sert de seuil de base)</p>
+                  <h3 class="text-sm font-semibold text-brand-950">Paliers de récompenses</h3>
+                  <p class="text-xs text-zinc-500">Configurez les cadeaux selon les points (le 1er sert de seuil de base)</p>
                 </div>
-                <button type="button" onclick="addRewardCard()" class="px-3 py-1.5 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">+ Ajouter</button>
+                <button type="button" onclick="addRewardCard()" class="px-3 py-1.5 bg-brand-950 hover:bg-gray-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">+ Ajouter</button>
               </div>
               <div id="rewards-list" class="space-y-4">
                 <!-- Initial Card -->
@@ -263,7 +263,7 @@
           {% if step == '4' %}
           <!-- Color Picker -->
           <div class="flex flex-col gap-2">
-            <label class="text-sm font-semibold text-gray-900">Couleur de l'interface de votre carte</label>
+            <label class="text-sm font-semibold text-brand-950">Couleur de l'interface de votre carte</label>
             <div class="grid grid-cols-4 sm:grid-cols-8 gap-3 mb-2">
               {% for color in predefined_colors %}
               <div class="w-10 h-10 rounded-xl cursor-pointer transition-transform hover:scale-110 border-2 {% if wizard_data.design.primary_color == color %}border-gray-900 shadow-md scale-110{% else %}border-transparent{% endif %} color-option" 
@@ -273,8 +273,8 @@
               {% endfor %}
             </div>
             <div class="flex items-center gap-3">
-              <input type="color" id="color-picker" class="w-12 h-12 rounded-xl cursor-pointer border border-gray-200" value="{{ wizard_data.design.primary_color|default:'#3b82f6' }}" oninput="selectColor(this.value)">
-              <input type="text" id="color-input" class="flex-1 px-4 py-3 border border-gray-200 rounded-xl text-sm focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all text-gray-900" value="{{ wizard_data.design.primary_color|default:'#3b82f6' }}" placeholder="#3b82f6" oninput="selectColor(this.value)">
+              <input type="color" id="color-picker" class="w-12 h-12 rounded-xl cursor-pointer border border-zinc-200" value="{{ wizard_data.design.primary_color|default:'#3b82f6' }}" oninput="selectColor(this.value)">
+              <input type="text" id="color-input" class="flex-1 px-4 py-3 border border-zinc-200 rounded-xl text-sm focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all text-brand-950" value="{{ wizard_data.design.primary_color|default:'#3b82f6' }}" placeholder="#3b82f6" oninput="selectColor(this.value)">
             </div>
             <input type="hidden" name="primary_color" id="primary_color" value="{{ wizard_data.design.primary_color|default:'#3b82f6' }}">
             <input type="hidden" name="secondary_color" id="secondary_color" value="{{ wizard_data.design.secondary_color|default:'#2563eb' }}">
@@ -282,9 +282,9 @@
           {% endif %}
           
           <!-- Navigation -->
-          <div class="flex justify-between items-center mt-12 pt-6 border-t border-gray-100">
+          <div class="flex justify-between items-center mt-12 pt-6 border-t border-zinc-100">
             {% if step != '1' %}
-            <a href="?step={{ step|floatformat|add:-1 }}" class="inline-flex items-center px-4 py-2.5 bg-white border border-gray-200 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition-colors text-sm">
+            <a href="?step={{ step|floatformat|add:-1 }}" class="inline-flex items-center px-4 py-2.5 bg-white border border-zinc-200 text-zinc-700 font-medium rounded-xl hover:bg-zinc-50 transition-colors text-sm">
               <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Retour
             </a>
@@ -309,12 +309,12 @@ function selectProgramType(type) {
   const cards = document.querySelectorAll('.program-type-card');
   cards.forEach(card => {
     card.classList.remove('border-primary', 'bg-primary/5', 'shadow-sm');
-    card.classList.add('border-gray-200');
+    card.classList.add('border-zinc-200');
   });
   
   const selectedCard = Array.from(cards).find(c => c.getAttribute('onclick').includes(type));
   if (selectedCard) {
-    selectedCard.classList.remove('border-gray-200');
+    selectedCard.classList.remove('border-zinc-200');
     selectedCard.classList.add('border-primary', 'bg-primary/5', 'shadow-sm');
   }
   
@@ -467,11 +467,11 @@ function applySignupTemplate(template) {
   
   document.querySelectorAll('.template-option-card').forEach(el => {
     el.classList.remove('border-primary', 'bg-primary/5', 'shadow-sm');
-    el.classList.add('border-gray-200');
+    el.classList.add('border-zinc-200');
   });
   const selectedCard = document.getElementById('tpl-card-' + template.id);
   if (selectedCard) {
-    selectedCard.classList.remove('border-gray-200');
+    selectedCard.classList.remove('border-zinc-200');
     selectedCard.classList.add('border-primary', 'bg-primary/5', 'shadow-sm');
   }
   updateCardPreview();
@@ -547,11 +547,11 @@ document.addEventListener('DOMContentLoaded', function() {
           data.templates.forEach(template => {
             const card = document.createElement('div');
             card.id = 'tpl-card-' + template.id;
-            card.className = 'border-2 border-gray-200 rounded-xl p-3 cursor-pointer hover:border-primary hover:bg-primary/5 transition-all template-option-card';
+            card.className = 'border-2 border-zinc-200 rounded-xl p-3 cursor-pointer hover:border-primary hover:bg-primary/5 transition-all template-option-card';
             card.innerHTML = `
-              <div class="font-bold text-xs text-gray-900 mb-1">${template.name}</div>
-              <div class="text-[10px] text-gray-500 mb-2 line-clamp-2">${template.description}</div>
-              <div class="text-[9px] text-gray-400 font-semibold bg-gray-50 px-2 py-0.5 rounded inline-block">
+              <div class="font-bold text-xs text-brand-950 mb-1">${template.name}</div>
+              <div class="text-[10px] text-zinc-500 mb-2 line-clamp-2">${template.description}</div>
+              <div class="text-[9px] text-zinc-400 font-semibold bg-zinc-50 px-2 py-0.5 rounded inline-block">
                 ${template.reward_threshold} ${template.unit_label}
               </div>
             `;
@@ -561,7 +561,7 @@ document.addEventListener('DOMContentLoaded', function() {
             signupTemplatesContainer.appendChild(card);
           });
         } else {
-          signupTemplatesContainer.innerHTML = '<div class="text-gray-400 text-xs">Aucun modèle disponible</div>';
+          signupTemplatesContainer.innerHTML = '<div class="text-zinc-400 text-xs">Aucun modèle disponible</div>';
         }
       })
       .catch(err => {
@@ -594,19 +594,19 @@ function addRewardCard(defaultPts = '', defaultDesc = '') {
   const cardId = `reward-card-${rewardCardCounter}`;
   
   const cardHtml = `
-    <div id="${cardId}" class="p-4 bg-gray-50 border border-gray-200 rounded-xl relative transition-all">
-      <button type="button" onclick="removeRewardCard('${cardId}')" class="absolute top-3 right-3 text-gray-400 hover:text-red-500 transition-colors">
+    <div id="${cardId}" class="p-4 bg-zinc-50 border border-zinc-200 rounded-xl relative transition-all">
+      <button type="button" onclick="removeRewardCard('${cardId}')" class="absolute top-3 right-3 text-zinc-400 hover:text-red-500 transition-colors">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
-      <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Récompense #${rewardCardCounter}</div>
+      <div class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3">Récompense #${rewardCardCounter}</div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="sm:col-span-1">
-          <label class="block text-[11px] font-semibold text-gray-500 mb-1">Points requis</label>
-          <input type="number" name="dyn_reward_points[]" value="${defaultPts}" class="w-full px-3 py-2 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/10 text-sm outline-none" placeholder="Ex: 50" oninput="updatePreviewRewards()">
+          <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Points requis</label>
+          <input type="number" name="dyn_reward_points[]" value="${defaultPts}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:border-primary focus:ring-2 focus:ring-primary/10 text-sm outline-none" placeholder="Ex: 50" oninput="updatePreviewRewards()">
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-[11px] font-semibold text-gray-500 mb-1">Description</label>
-          <input type="text" name="dyn_reward_descs[]" value="${defaultDesc}" class="w-full px-3 py-2 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/10 text-sm outline-none" placeholder="Ex: Un café offert" oninput="updatePreviewRewards()">
+          <label class="block text-[11px] font-semibold text-zinc-500 mb-1">Description</label>
+          <input type="text" name="dyn_reward_descs[]" value="${defaultDesc}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:border-primary focus:ring-2 focus:ring-primary/10 text-sm outline-none" placeholder="Ex: Un café offert" oninput="updatePreviewRewards()">
         </div>
       </div>
     </div>

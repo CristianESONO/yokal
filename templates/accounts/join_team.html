@@ -4,7 +4,7 @@
 <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5 px-4 py-12">
   <div class="w-full max-w-md">
     <!-- Card -->
-    <div class="bg-white rounded-3xl border border-gray-100 shadow-lg p-8 md:p-12">
+    <div class="bg-white rounded-3xl border border-zinc-100 shadow-lg p-8 md:p-12">
       
       <!-- Header -->
       <div class="text-center mb-8">
@@ -13,14 +13,14 @@
             <path d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h1 class="text-3xl font-black text-gray-900 mb-2">Rejoindre l'équipe</h1>
-        <p class="text-sm text-gray-500">{{ team_member.merchant.business_name }}</p>
+        <h1 class="text-3xl font-semibold text-brand-950 mb-2">Rejoindre l'équipe</h1>
+        <p class="text-sm text-zinc-500">{{ team_member.merchant.business_name }}</p>
       </div>
 
       <!-- Role Info -->
       <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-6 mb-8 text-center border border-primary/20">
-        <p class="text-[10px] text-gray-500 font-bold uppercase mb-2">Rôle proposé</p>
-        <p class="text-lg font-bold text-gray-900">
+        <p class="text-[10px] text-zinc-500 font-bold uppercase mb-2">Rôle proposé</p>
+        <p class="text-lg font-bold text-brand-950">
           {% if team_member.role == 'admin' %}
             👑 Administrateur
           {% elif team_member.role == 'owner' %}
@@ -29,7 +29,7 @@
             💳 Membre
           {% endif %}
         </p>
-        <p class="text-[10px] text-gray-600 mt-2">
+        <p class="text-[10px] text-zinc-600 mt-2">
           {% if team_member.role == 'admin' %}
             Accès complet + gestion équipe
           {% else %}
@@ -72,7 +72,7 @@
             <p class="text-[10px] text-yellow-700 font-bold">⚠️ L'invitation est pour <strong>{{ team_member.email }}</strong></p>
             <p class="text-[10px] text-yellow-600 mt-2">Veuillez vous déconnecter et vous reconnecter avec le bon email.</p>
           </div>
-          <a href="{% url 'accounts:logout' %}" class="block w-full py-3 bg-gray-100 text-gray-900 font-bold rounded-2xl text-center hover:bg-gray-200 transition-colors">
+          <a href="{% url 'accounts:logout' %}" class="block w-full py-3 bg-zinc-100 text-brand-950 font-bold rounded-2xl text-center hover:bg-zinc-200 transition-colors">
             Se déconnecter
           </a>
         {% endif %}
@@ -84,16 +84,16 @@
           
           <!-- Email (readonly) -->
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Email</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Email</label>
             <input type="email" value="{{ team_member.email }}" readonly
-                   class="w-full bg-gray-100 border border-gray-200 rounded-xl px-4 py-3 text-sm font-bold text-gray-900 outline-none cursor-not-allowed">
+                   class="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-4 py-3 text-sm font-bold text-brand-950 outline-none cursor-not-allowed">
           </div>
 
           <!-- Password -->
           <div>
-            <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Mot de passe</label>
+            <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Mot de passe</label>
             <input type="password" name="password" required placeholder="••••••••"
-                   class="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+                   class="w-full bg-zinc-50 border border-zinc-100 rounded-xl px-4 py-3 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/20 transition-all">
           </div>
 
           <!-- Submit -->
@@ -103,8 +103,8 @@
         </form>
 
         <!-- Login Link -->
-        <div class="text-center mt-6 pt-6 border-t border-gray-100">
-          <p class="text-[10px] text-gray-500 mb-2">Pas encore inscrit ?</p>
+        <div class="text-center mt-6 pt-6 border-t border-zinc-100">
+          <p class="text-[10px] text-zinc-500 mb-2">Pas encore inscrit ?</p>
           <a href="{% url 'accounts:register' %}" class="text-primary font-bold text-sm hover:underline">
             Créer un compte →
           </a>
@@ -125,7 +125,7 @@
 
     <!-- Help Text -->
     <div class="text-center mt-6">
-      <p class="text-[10px] text-gray-400 font-medium">Des questions ? Contactez <strong>{{ team_member.merchant.business_name }}</strong></p>
+      <p class="text-[10px] text-zinc-400 font-medium">Des questions ? Contactez <strong>{{ team_member.merchant.business_name }}</strong></p>
     </div>
   </div>
 </div>

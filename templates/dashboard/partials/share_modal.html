@@ -1,15 +1,15 @@
 {% with m=merchant|default:user.merchant_profile %}
 {% if m.slug %}
 {% url 'loyalty:merchant_enroll' merchant_slug=m.slug as enroll_path %}
-<div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onclick="closeQrModal(event)">
-  <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full shadow-2xl text-center" onclick="event.stopPropagation()">
-    <h3 class="text-lg font-black text-gray-900 mb-2">Scanner pour s'inscrire</h3>
-    <p class="text-xs text-gray-400 font-medium mb-6">Vos clients scannent ce code, choisissent leurs programmes et envoient une demande d'adhésion</p>
-    <img src="{% url 'loyalty:merchant_qr' merchant_slug=m.slug %}" alt="QR Code d'inscription" class="w-64 h-64 mx-auto rounded-2xl border border-gray-100 bg-white">
-    <p id="merchant-share-link" class="text-[10px] text-gray-400 font-medium mt-4 break-all">{{ request.scheme }}://{{ request.get_host }}{{ enroll_path }}</p>
+<div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-950/60 backdrop-blur-sm" onclick="closeQrModal(event)">
+  <div class="yk-card p-8 max-w-sm w-full shadow-2xl text-center rounded-3xl" onclick="event.stopPropagation()">
+    <h3 class="yk-section-title mb-2">Scanner pour s'inscrire</h3>
+    <p class="text-xs text-zinc-500 mb-6">Vos clients scannent ce code, choisissent leurs programmes et envoient une demande d'adhésion</p>
+    <img src="{% url 'loyalty:merchant_qr' merchant_slug=m.slug %}" alt="QR Code d'inscription" class="w-64 h-64 mx-auto rounded-2xl border border-zinc-100 bg-white">
+    <p id="merchant-share-link" class="text-[10px] text-zinc-400 mt-4 break-all">{{ request.scheme }}://{{ request.get_host }}{{ enroll_path }}</p>
     <div class="mt-6 flex gap-3">
-      <button type="button" onclick="copyShareLink()" class="flex-1 px-4 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 transition-all">Copier le lien</button>
-      <button type="button" onclick="closeQrModal()" class="flex-1 px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold rounded-xl transition-all">Fermer</button>
+      <button type="button" onclick="copyShareLink()" class="yk-btn-primary flex-1 py-3">Copier le lien</button>
+      <button type="button" onclick="closeQrModal()" class="yk-btn-secondary flex-1 py-3">Fermer</button>
     </div>
   </div>
 </div>
