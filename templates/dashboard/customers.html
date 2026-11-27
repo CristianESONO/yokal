@@ -465,7 +465,7 @@ function openCustomerModal(cardId) {
   document.body.style.overflow = 'hidden';
 
   // Fetch data
-  fetch(`/dashboard/customers/${cardId}/detail/`)
+  fetch(`/tableau-de-bord/clients/${cardId}/detail/`)
     .then(response => response.json())
     .then(data => {
       // Update basic info

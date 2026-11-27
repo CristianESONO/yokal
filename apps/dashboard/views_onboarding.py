@@ -50,33 +50,31 @@ def check_onboarding_progress(merchant):
 
 @login_required
 def onboarding_checklist(request):
-    """Display onboarding checklist for the merchant."""
+    """Affiche la checklist d'onboarding du marchand."""
     merchant = get_merchant(request.user)
     if not merchant:
         return JsonResponse({'error': 'Commerce non trouvé'}, status=404)
-    
-    # Get or create onboarding progress
-    progress, created = OnboardingProgress.objects.get_or_create(merchant=merchant)
-    
-    # Ensure all steps exist
+
+    # S'assurer que TOUTES les étapes existent (comptes créés avant l'onboarding)
     for step_type, _ in OnboardingStep.STEP_CHOICES:
-        OnboardingStep.objects.get_or_create(
-            merchant=merchant,
-            step_type=step_type
-        )
-    
-    # Auto-check progress
+        OnboardingStep.objects.get_or_create(merchant=merchant, step_type=step_type)
+
+    # Créer la progression si elle n'existe pas encore
+    progress, _ = OnboardingProgress.objects.get_or_create(merchant=merchant)
+
+    # Recalculer en tenant compte de l'état réel du compte
     check_onboarding_progress(merchant)
-    
-    # Get all steps
-    steps = merchant.onboarding_steps.all()
-    
+
+    # Recharger après mise à jour
+    progress.refresh_from_db()
+    steps = merchant.onboarding_steps.all().order_by('created_at')
+
     context = {
         'progress': progress,
         'steps': steps,
         'step_choices': OnboardingStep.STEP_CHOICES,
     }
-    
+
     return render(request, 'dashboard/onboarding.html', context)
 
 
@@ -114,19 +112,15 @@ def get_onboarding_status(request):
     if not merchant:
         return JsonResponse({'error': 'Non autorisé'}, status=403)
     
-    progress, created = OnboardingProgress.objects.get_or_create(merchant=merchant)
-    
-    if created:
-        # Initialize all steps
-        for step_type, _ in OnboardingStep.STEP_CHOICES:
-            OnboardingStep.objects.get_or_create(
-                merchant=merchant,
-                step_type=step_type
-            )
-        progress.update_progress()
-    
-    # Auto-check progress
+    # S'assurer que toutes les étapes existent (comptes anciens)
+    for step_type, _ in OnboardingStep.STEP_CHOICES:
+        OnboardingStep.objects.get_or_create(merchant=merchant, step_type=step_type)
+
+    progress, _ = OnboardingProgress.objects.get_or_create(merchant=merchant)
+
+    # Recalculer l'état réel
     check_onboarding_progress(merchant)
+    progress.refresh_from_db()
     
     steps = merchant.onboarding_steps.all()
     

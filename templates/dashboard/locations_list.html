@@ -83,7 +83,7 @@
 <script>
 function deleteLocation(locationId) {
     if (confirm('Êtes-vous sûr de vouloir supprimer ce point de vente ?')) {
-        const url = '/dashboard/settings/locations/' + locationId + '/delete/';
+        const url = '/tableau-de-bord/parametres/emplacements/' + locationId + '/supprimer/';
         fetch(url, {
             method: 'POST',
             headers: {

@@ -34,12 +34,12 @@ urlpatterns = [
     path('sw.js', TemplateView.as_view(template_name='pwa/sw.js', content_type='application/javascript'), name='sw_js'),
     path('offline/', TemplateView.as_view(template_name='pwa/offline.html'), name='offline'),
     path('', include('apps.loyalty.urls')),
-    path('accounts/', include('apps.accounts.urls')),
-    path('dashboard/', include('apps.dashboard.urls')),
-    path('wallet/', include('apps.wallet.urls')),
+    path('compte/', include('apps.accounts.urls')),
+    path('tableau-de-bord/', include('apps.dashboard.urls')),
+    path('portefeuille/', include('apps.wallet.urls')),
     path('api/', include('apps.api.urls')),
-    path('billing/', include('apps.billing.urls')),
-    path('legal/', include('apps.loyalty.legal_urls')),
+    path('facturation/', include('apps.billing.urls')),
+    path('mentions-legales/', include('apps.loyalty.legal_urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 

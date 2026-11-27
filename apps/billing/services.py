@@ -57,9 +57,9 @@ def create_checkout_payment(merchant, plan, payment_type='subscription'):
         ref_command=ref_command,
         command_name=f'Abonnement {plan.name}',
         custom_field=custom_field,
-        success_url=f'{site}/dashboard/billing/success/',
-        cancel_url=f'{site}/dashboard/billing/cancel/',
-        ipn_url=f'{site}/billing/paytech/ipn/',
+        success_url=f'{site}/tableau-de-bord/abonnement/succes/',
+        cancel_url=f'{site}/tableau-de-bord/abonnement/annulation/',
+        ipn_url=f'{site}/facturation/paytech/ipn/',
     )
 
     if response.get('success') != 1:
@@ -114,7 +114,7 @@ def send_renewal_notification(subscription):
         f'Bonjour {user.get_full_name() or merchant.business_name},\n\n'
         f'Votre abonnement {subscription.plan.name} arrive à échéance le '
         f'{end_date.strftime("%d/%m/%Y") if end_date else "bientôt"}.\n\n'
-        f'Renouvelez dès maintenant : {settings.SITE_URL}/dashboard/billing/\n\n'
+        f'Renouvelez dès maintenant : {settings.SITE_URL}/tableau-de-bord/abonnement/\n\n'
         f'— L\'équipe Yokalma'
     )
     send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [user.email], fail_silently=True)

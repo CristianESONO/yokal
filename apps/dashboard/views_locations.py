@@ -55,7 +55,7 @@ def location_create(request):
         )
         
         messages.success(request, f'Point de vente "{name}" créé avec succès')
-        return JsonResponse({'success': True, 'redirect': '/dashboard/settings/locations/'})
+        return JsonResponse({'success': True, 'redirect': '/tableau-de-bord/parametres/emplacements/'})
     
     return render(request, 'dashboard/location_form.html')
 
@@ -84,7 +84,7 @@ def location_edit(request, location_id):
         location.save()
         
         messages.success(request, f'Point de vente "{location.name}" mis à jour')
-        return JsonResponse({'success': True, 'redirect': '/dashboard/settings/locations/'})
+        return JsonResponse({'success': True, 'redirect': '/tableau-de-bord/parametres/emplacements/'})
     
     context = {
         'location': location,
@@ -108,4 +108,4 @@ def location_delete(request, location_id):
     location.delete()
     
     messages.success(request, 'Point de vente supprimé')
-    return JsonResponse({'success': True, 'redirect': '/dashboard/settings/locations/'})
+    return JsonResponse({'success': True, 'redirect': '/tableau-de-bord/parametres/emplacements/'})
