@@ -12,12 +12,36 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-change-me-in-production')
 
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,yokal.linkup.sn').split(',')
+_DEFAULT_ALLOWED_HOSTS = (
+    '127.0.0.1,localhost'
+    if DEBUG
+    else 'yokalma.com,www.yokalma.com,yokalma.linkup.sn'
+)
+ALLOWED_HOSTS = [h.strip() for h in os.getenv('ALLOWED_HOSTS', _DEFAULT_ALLOWED_HOSTS).split(',') if h.strip()]
 
-# URL du site vitrine (Next.js). La landing publique est servie par Next désormais :
-# le '/' de Django et les redirects "accueil" pointent ici.
-# Local : http://localhost:3000 — Prod : https://yokalma.com
-VITRINE_URL = os.getenv('VITRINE_URL', 'http://localhost:3000')
+# URL du site vitrine (Next.js), cible de la vue `landing` (cf. loyalty/views.py).
+# En production nginx sert la vitrine sur `/` et n'envoie jamais `/` à Django :
+# cette vue n'est donc pas atteinte, la variable reste un filet de sécurité.
+# Le repli dépend de DEBUG : en prod, ne JAMAIS retomber sur localhost, sinon le '/'
+# du site redirigerait les visiteurs vers http://localhost:3000.
+VITRINE_URL = os.getenv(
+    'VITRINE_URL',
+    'http://localhost:3000' if DEBUG else 'https://yokalma.com',
+).rstrip('/')
+
+# Derrière nginx en HTTPS : sans ces réglages, les POST (login, inscription) sont
+# rejetés en CSRF et Django croit parler en HTTP.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.getenv(
+        'CSRF_TRUSTED_ORIGINS',
+        'https://yokalma.com,https://www.yokalma.com,https://yokalma.linkup.sn',
+    ).split(',')
+    if o.strip()
+]
+CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
 
 INSTALLED_APPS = [
     'unfold',

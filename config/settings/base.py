@@ -11,9 +11,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-change-me-in-production')
 
 # URL du site vitrine (Next.js). La landing publique est servie par Next désormais :
-# le '/' de Django et les redirects "accueil" pointent ici.
-# Local : http://localhost:3000 — Prod : https://yokalma.com
-VITRINE_URL = os.getenv('VITRINE_URL', 'http://localhost:3000')
+# le '/' de Django et les redirects "accueil" pointent ici (cf. apps/loyalty/views.py:landing).
+# Ce repli localhost ne vaut que pour le dev : prod.py impose la vraie URL.
+VITRINE_URL = os.getenv('VITRINE_URL', 'http://localhost:3000').rstrip('/')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -137,7 +137,11 @@ EXCHANGE_RATE_API_KEY = os.getenv('EXCHANGE_RATE_API_KEY', '')
 EVOLUTION_API_URL = os.getenv('EVOLUTION_API_URL', '')
 EVOLUTION_API_KEY = os.getenv('EVOLUTION_API_KEY', '')
 
-SITE_URL = os.getenv('SITE_URL', 'https://yokalma.com')
+# Domaine public du service. Sert à fabriquer les URL absolues vers les routes
+# Django : callbacks PayTech, liens d'invitation d'équipe, webServiceURL des passes
+# Wallet. ⚠️ Cette valeur est figée dans les passes Wallet déjà distribuées et dans
+# les QR codes déjà imprimés : ne pas la changer une fois des cartes en circulation.
+SITE_URL = os.getenv('SITE_URL', 'https://yokalma.com').rstrip('/')
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@yokalma.com')
 SERVER_EMAIL = os.getenv('SERVER_EMAIL', 'noreply@yokalma.com')
 EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
