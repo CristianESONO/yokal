@@ -134,24 +134,26 @@
           <p class="text-xs text-zinc-400 font-medium">Modifier votre adresse email</p>
         </div>
       </div>
-      <div class="px-8 py-8 space-y-6">
+      <form method="post" class="px-8 py-8 space-y-6">
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="email">
         <div>
           <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Nouvel email</label>
-          <input type="email" placeholder="nouveau@email.com" 
-                 class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none">
+          <input type="email" name="new_email" placeholder="nouveau@email.com" required
+                 class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
         </div>
         <div>
           <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Mot de passe actuel</label>
-          <input type="password" placeholder="Votre mot de passe" 
-                 class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none">
+          <input type="password" name="current_password" placeholder="Votre mot de passe" required
+                 class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
         </div>
         <div class="pt-4 flex justify-start">
-          <button class="px-6 py-3 bg-zinc-100 text-brand-950 font-bold rounded-xl hover:bg-zinc-200 transition-all flex items-center gap-2">
+          <button type="submit" class="px-8 py-3 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Mettre à jour l'email
           </button>
         </div>
-      </div>
+      </form>
     </div>
 
     <!-- Change Password -->
@@ -165,31 +167,33 @@
           <p class="text-xs text-zinc-400 font-medium">Modifier votre mot de passe</p>
         </div>
       </div>
-      <div class="px-8 py-8 space-y-6">
+      <form method="post" class="px-8 py-8 space-y-6">
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="password">
         <div>
           <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Mot de passe actuel</label>
-          <input type="password" placeholder="Mot de passe actuel" 
-                 class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none">
+          <input type="password" name="current_password" placeholder="Mot de passe actuel" required
+                 class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Nouveau mot de passe</label>
-            <input type="password" placeholder="Minimum 6 caractères" 
-                   class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none">
+            <input type="password" name="new_password" placeholder="Minimum 6 caractères" required minlength="6"
+                   class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
           </div>
           <div>
             <label class="block text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-2">Confirmer le mot de passe</label>
-            <input type="password" placeholder="Confirmer le mot de passe" 
-                   class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none">
+            <input type="password" name="confirm_password" placeholder="Confirmer le mot de passe" required minlength="6"
+                   class="w-full bg-zinc-50 border border-zinc-100 rounded-2xl px-5 py-4 text-sm font-bold text-brand-950 outline-none focus:ring-2 focus:ring-primary/10 transition-all">
           </div>
         </div>
         <div class="pt-4 flex justify-start">
-          <button class="px-6 py-3 bg-zinc-100 text-brand-950 font-bold rounded-xl hover:bg-zinc-200 transition-all flex items-center gap-2">
+          <button type="submit" class="px-8 py-3 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Mettre à jour le mot de passe
           </button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 
