@@ -24,5 +24,9 @@ const FALLBACK_URL =
 // `||` et non `??` : une variable définie mais vide doit aussi basculer sur le repli.
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || FALLBACK_URL).replace(/\/+$/, "");
 
-export const LOGIN_URL = `${APP_URL}/accounts/login/`;
-export const REGISTER_URL = `${APP_URL}/accounts/register/`;
+export const LOGIN_URL = `${APP_URL}/compte/connexion/`;
+export const REGISTER_URL = `${APP_URL}/compte/inscription/`;
+export const DASHBOARD_URL = `${APP_URL}/tableau-de-bord/`;
+export const ADMIN_URL = `${APP_URL}/admin/`;
+export const LOGOUT_URL = `${APP_URL}/compte/deconnexion/`;
+export const SESSION_URL = `${APP_URL}/compte/session/`;

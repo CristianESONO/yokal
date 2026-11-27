@@ -8,6 +8,7 @@ urlpatterns = [
     path('inscription/', views.register_view, name='register'),
     path('connexion/', views.login_view, name='login'),
     path('deconnexion/', views.logout_view, name='logout'),
+    path('session/', views.session_status, name='session_status'),
     path('rejoindre-equipe/<str:token>/', views.join_team, name='join_team'),
     path('inviter-equipe/', views.invite_team, name='invite_team'),
     path('annuler-invitation/<int:member_id>/', views.cancel_invitation, name='cancel_invitation'),

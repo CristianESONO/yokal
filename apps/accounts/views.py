@@ -409,3 +409,34 @@ def remove_team_member(request, member_id):
     member.delete()
     messages.success(request, "✅ Membre retiré de l'équipe.")
     return redirect('dashboard:settings')
+
+
+def session_status(request):
+    """Retourne l'état de session de l'utilisateur pour la vitrine Next.js."""
+    from django.http import JsonResponse
+
+    if request.user.is_authenticated:
+        full_name = request.user.get_full_name().strip()
+        merchant = getattr(request.user, 'merchant_profile', None)
+        display_name = (
+            full_name
+            or (merchant.business_name if merchant else '')
+            or request.user.email
+            or request.user.username
+        )
+        data = {
+            'authenticated': True,
+            'name': display_name,
+            'email': request.user.email,
+            'is_staff': request.user.is_staff,
+        }
+    else:
+        data = {'authenticated': False}
+
+    response = JsonResponse(data)
+    origin = request.META.get('HTTP_ORIGIN')
+    if origin and ('localhost' in origin or '127.0.0.1' in origin or 'yokalma.com' in origin):
+        response['Access-Control-Allow-Origin'] = origin
+        response['Access-Control-Allow-Credentials'] = 'true'
+    response['Cache-Control'] = 'no-store'
+    return response
