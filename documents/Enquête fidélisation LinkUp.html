@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquête fidélisation LinkUp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly and brisk — a merchant fills this on a phone between two customers
+   IDEA: a loyalty stamp card — each finished section earns a stamp
+   PICTURE: the form itself, crowned by a six-stamp card that fills as you go
+   COLOUR and TYPE: LinkUp blue on white, deep navy ink, sun-yellow stamps; Manrope
+   LAYOUT: one calm 680px column, sticky stamp bar, one section per step */
+:root{color-scheme:light dark;--bg:light-dark(#f4f9fd,#0b1622);--card:light-dark(#fff,#122130);--ink:light-dark(#0f2233,#e7f0f8);--mute:light-dark(#566879,#a3b5c6);--line:light-dark(#d6e4f0,#263a4e);--blue:light-dark(#1a85cf,#4fb0ee);--blue2:light-dark(#e5f2fc,#15324a);--sun:#f5b324;--err:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:680px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(165deg,var(--blue2),var(--bg) 75%);padding:20px max(5vw,16px) 30px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:block;height:30px;aspect-ratio:477/96;background:url(data:image/webp;base64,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) no-repeat center/contain}
+.tag{font-size:13px;color:var(--mute);font-weight:600}
+.top h1{font-size:clamp(30px,6.4vw,44px);font-weight:800;margin:30px 0 14px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.ticket{position:relative;display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 20px;margin:0 0 16px;overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;left:92px;width:18px;height:18px;border-radius:50%;background:var(--blue2)}
+.ticket::before{top:-9px}.ticket::after{bottom:-9px}
+.pct{flex:none;width:76px;font-size:34px;font-weight:800;line-height:1;color:var(--sun);border-right:2px dashed color-mix(in srgb,var(--bg) 35%,transparent);padding-right:14px}
+.pct small{font-size:20px}
+.ticket strong{display:block;font-size:16px;margin-bottom:2px}
+.ticket span{font-size:14px;line-height:1.45;opacity:.92}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><a href="https://linkup.sn/" aria-label="LinkUp, accueil"><span class="logo" role="img" aria-label="LinkUp"></span></a><span class="tag">Studio digital · Dakar</span></div>
+  <h1>Comment faites-vous revenir vos clients&nbsp;?</h1>
+  <p class="lead">LinkUp développe une nouvelle solution digitale, lancée en janvier 2027. Nous voulons comprendre comment les jeunes entrepreneurs entretiennent la relation avec leurs clients, et quels outils les aideraient vraiment à développer leur activité.</p>
+  <div class="ticket"><b class="pct">−50<small>%</small></b><span><strong>Votre cadeau pour 7 minutes de votre temps</strong>Répondez jusqu’au bout et recevez un code de réduction de 50&nbsp;% sur la carte NFC LinkUp de votre choix ou sur un autre produit LinkUp.</span></div>
+  <div class="meta"><span class="chip">5 à 7 minutes</span><span class="chip">19 questions + vos coordonnées</span><span class="chip">Code −50&nbsp;% à la fin</span><span class="chip">Brouillon gardé sur cet appareil</span></div>
+</div></header>
+
+<style>
+.stamps{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.st{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;color:var(--mute);background:none;border:0;padding:0;cursor:default}
+.dot{width:38px;height:38px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;transition:transform .3s,background .3s}
+.dot svg{width:18px;height:18px;opacity:0}
+.st.cur{color:var(--ink)}.st.cur .dot{border:2px solid var(--blue)}
+.st.done .dot{background:var(--sun);border:2px solid var(--sun);transform:rotate(-14deg)}
+.st.done .dot svg{opacity:1}
+.st.done{cursor:pointer}
+.st .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:480px){.st .lb{display:none}.st.cur .lb{display:block;overflow:visible}}
+</style>
+<nav class="stamps" aria-label="Progression"><div class="wrap row" id="stamps"></div></nav>
+
+<style>
+main{padding:26px max(5vw,16px) 48px}
+.sec h2{font-size:clamp(26px,5vw,32px);font-weight:800;margin-bottom:6px;outline:none}
+.sub{color:var(--mute);margin:0 0 20px}
+fieldset{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:18px 18px 16px;margin:0 0 14px;transition:border-color .2s}
+fieldset.bad{border-color:var(--err)}
+legend{float:left;width:100%;padding:0;font-weight:700;font-size:17px;line-height:1.35}
+legend+*{clear:both}
+.req{color:var(--err);white-space:nowrap}
+.hint{display:block;color:var(--mute);font-size:13px;font-weight:500;margin-top:3px}
+.opts{display:grid;gap:8px;padding-top:12px}
+.opts.two{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:500;line-height:1.3;transition:border-color .15s,background .15s}
+.opt input{width:19px;height:19px;accent-color:var(--blue);margin:0;flex:none}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue2)}
+.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+input[type=text],input[type=tel],input[type=email],textarea{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.8}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+textarea{min-height:112px;resize:vertical}
+.other{display:none!important}.other.on{display:block!important;margin-top:8px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.fl{display:block;font-size:14px;font-weight:600;margin-top:12px}.fl input{margin-top:6px!important}
+.priv{font-size:13px;color:var(--mute);margin:12px 0 0}
+.msg{color:var(--err);font-size:14px;font-weight:600;margin:10px 0 0;display:none}.bad>.msg{display:block}
+.gr{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:12px}
+.gr p{margin:0 0 8px;font-weight:600;line-height:1.35}
+.gr.bad p{color:var(--err)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.2}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:50px;padding:0 24px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-left:auto}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.err-box{display:none;margin-top:12px;color:var(--err);font-weight:600}.err-box.on{display:block}
+</style>
+<main><div class="wrap">
+  <form id="f" novalidate></form>
+  <section id="done" class="sec" hidden></section>
+</div></main>
+
+<style>
+.done-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center}
+.full{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 22px}.full .dot{width:34px;height:34px}
+.full .dot{background:var(--sun);border:2px solid var(--sun);transform:rotate(-14deg);animation:pop .4s backwards}
+.full .dot svg{opacity:1}
+@keyframes pop{from{transform:scale(.3) rotate(-40deg);opacity:0}}
+.done-card h2{font-size:clamp(28px,5.5vw,38px);font-weight:800;margin-bottom:10px}
+.done-card p{color:var(--mute);margin:0 auto 18px;max-width:46ch}
+.note{background:var(--blue2);border-radius:12px;padding:12px 14px;font-size:14px;text-align:left;margin:18px 0 0}
+details{text-align:left;margin-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+dl{margin:6px 0 0;font-size:14px}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0;color:var(--mute);overflow-wrap:anywhere}
+.coupon{display:flex;align-items:center;gap:18px;text-align:left;background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 20px;margin:4px 0 14px}
+.coupon .pct{width:84px;font-size:38px}
+.cl{display:block;font-size:13px;opacity:.8}
+.code{display:block;font:800 clamp(24px,6vw,32px)/1.15 Manrope,sans-serif;letter-spacing:.06em;margin:2px 0;user-select:all;color:var(--sun)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.acts .btn.pri{margin-left:0}
+.small{font-size:14px;margin-top:14px!important}
+pre{text-align:left;font-size:12px;background:var(--bg);border-radius:10px;padding:12px;max-height:320px;overflow:auto}
+@media(max-width:420px){.coupon{flex-direction:column;text-align:center}.coupon .pct{border-right:0;border-bottom:2px dashed color-mix(in srgb,var(--bg) 35%,transparent);padding:0 0 10px;width:auto}}
+.foot{border-top:1px solid var(--line);padding:22px max(5vw,16px) 30px;font-size:14px;color:var(--mute)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.foot a{color:var(--blue);font-weight:600}
+.foot .logo{height:22px}
+</style>
+<footer class="foot"><div class="wrap">
+  <span class="logo" role="img" aria-label="LinkUp"></span>
+  <span>Une question&nbsp;? <a href="https://wa.me/221776137142">WhatsApp 77&nbsp;613&nbsp;71&nbsp;42</a> · contact@linkup.sn</span>
+</div></footer>
+
+<script>
+{
+/* ---------- Envoi vers le Google Form existant ----------
+   Renseignez les identifiants « entry.XXXXXXX » de chaque question
+   (Google Forms > ⋮ > Obtenir le lien prérempli). Tant qu'un identifiant manque,
+   la page tourne en mode prototype : rien n'est envoyé. */
+const CONFIG={
+  /* 1) Back office LinkUp : URL de l'API qui reçoit chaque réponse en JSON (POST).
+        Prioritaire sur le Google Form quand elle est renseignée. */
+  apiUrl:'/enquete/api/reponses/nouvelle/',
+  /* 2) Sinon, Google Form : formId + identifiants entry.XXXX (reward et code sont facultatifs). */
+  formId:'1FAIpQLSd0SH7zGfE9uDzWj3m5JeUMzplsFf31gxqT5iA3RF5POek1MA',
+  entries:{q1:'',q2:'',q3:'',q4:'',q5:'',q6:'',q7:'',q8:'',q9:'',q10:'',q11:'',q12:'',q13:'',q14:'',
+    q15:['','','','','','',''],q16:'',q17:'',q18:'',q19:'',q20:''},
+  extra:{reward:'',code:''},
+  whatsapp:'221776137142',
+  offerTerms:''  /* ex. « Valable jusqu'au 31 mars 2027, un code par entreprise. » */
+};
+const nb=' ', F=' F'+nb+'CFA';
+const S=[
+ {k:'Activité',t:'Votre activité',d:'Quelques repères sur votre entreprise.',q:[
+  {id:'q1',type:'text',l:'Quel est le nom de votre entreprise ou de votre marque ?',ph:'Nom de l’entreprise ou de la marque',ac:'organization'},
+  {id:'q2',type:'radio',l:'Dans quel secteur d’activité évoluez-vous ?',o:['Mode / Beauté','Restauration','Agroalimentaire','Commerce / E-commerce','Services','Technologie / Digital','Autre']},
+  {id:'q3',type:'radio',l:'Depuis combien de temps exercez-vous votre activité ?',o:['Moins d’un an','Entre 1 et 3 ans','Entre 3 et 5 ans','Plus de 5 ans']},
+  {id:'q4',type:'radio',l:'Où vendez-vous principalement ?',o:['En boutique ou point de vente physique','En ligne uniquement (réseaux sociaux, WhatsApp, site web)','Les deux']},
+  {id:'q5',type:'radio',l:'Combien de clients différents servez-vous environ par mois ?',o:['Moins de 50','Entre 50 et 200','Entre 200 et 500','Plus de 500','Je ne sais pas']},
+  {id:'q6',type:'check',l:'Comment vos clients vous paient-ils ?',h:'Plusieurs réponses possibles',o:['Espèces','Wave','Orange Money','Free Money','Carte bancaire','Virement','Autre']}]},
+ {k:'Stratégie',t:'Votre stratégie de fidélisation',d:'Une seule question pour cette étape.',q:[
+  {id:'q7',type:'radio',l:'Avez-vous une stratégie particulière pour fidéliser vos clients ?',o:['Oui','Non','Pas encore, mais j’aimerais en mettre une en place']}]},
+ {k:'Actions',t:'Vos actions de fidélisation',d:'Ce que vous faites déjà pour que vos clients reviennent.',q:[
+  {id:'q8',type:'check',l:'Quelles actions utilisez-vous pour encourager vos clients à revenir ?',h:'Plusieurs réponses possibles',o:['Réductions et promotions','Carte de fidélité','Offres spéciales pour les clients réguliers','Cadeaux ou récompenses','Codes promotionnels','Messages personnalisés (WhatsApp, SMS, e-mail)','Autre']},
+  {id:'q9',type:'radio',l:'À quelle fréquence organisez-vous des campagnes de fidélisation ?',o:['Chaque semaine','Chaque mois','À l’occasion d’événements (Tabaski, Korité, fêtes de fin d’année…)','Rarement']}]},
+ {k:'Relation',t:'La relation avec vos clients',d:'Comment vous restez en contact.',q:[
+  {id:'q10',type:'check',l:'Quels canaux utilisez-vous pour communiquer avec vos clients ?',h:'Plusieurs réponses possibles',o:['WhatsApp','Instagram','Facebook','TikTok','SMS','E-mail','Autre']},
+  {id:'q11',type:'radio',l:'Comment identifiez-vous vos clients fidèles et suivez-vous leurs achats ?',o:['Avec un fichier client (cahier, Excel)','Avec un logiciel ou une application','Via les réseaux sociaux et WhatsApp','Je n’ai aucun système particulier','Autre']},
+  {id:'q12',type:'radio',l:'Payez-vous déjà un outil pour gérer vos clients ou communiquer avec eux ?',o:['Non, je n’utilise que des outils gratuits','Oui, moins de 5'+nb+'000'+F+' par mois','Oui, entre 5'+nb+'000 et 10'+nb+'000'+F+' par mois','Oui, plus de 10'+nb+'000'+F+' par mois']}]},
+ {k:'Besoins',t:'Vos difficultés et vos besoins',d:'C’est l’étape la plus importante pour nous.',q:[
+  {id:'q13',type:'radio',l:'Quelle est votre principale difficulté en matière de fidélisation client ?',o:['Faire revenir les clients après leur premier achat','Garder le contact avec les anciens clients','Créer des campagnes de fidélisation efficaces','Récompenser les clients réguliers','Identifier et comprendre les habitudes de mes clients','Mesurer l’efficacité de mes campagnes','Autre']},
+  {id:'q14',type:'para',l:'Selon vous, qu’est-ce qui inciterait davantage vos clients à rester fidèles à votre marque ?',ph:'Votre réponse'},
+  {id:'q15',type:'grid',l:'Pour chaque fonctionnalité, indiquez son utilité pour votre activité',cols:['Pas utile','Utile','Indispensable'],rows:['Créer un programme de fidélité (points, tampons)','Carte de fidélité digitale (QR code ou carte sans contact)','Lancer des campagnes promotionnelles','Récompenser automatiquement les clients réguliers','Centraliser les informations de mes clients','Suivre les achats et les habitudes de mes clients','Envoyer des messages WhatsApp ou SMS à mes clients']},
+  {id:'q16',type:'para',req:false,l:'Y a-t-il une autre fonctionnalité qui serait indispensable pour vous ?',h:'Facultatif',ph:'Votre réponse'}]},
+ {k:'Intérêt',t:'Votre intérêt pour une nouvelle solution',d:'Presque fini : encore deux questions, puis votre cadeau.',q:[
+  {id:'q17',type:'check',l:'Qu’est-ce qui pourrait vous freiner à utiliser un tel outil ?',h:'Plusieurs réponses possibles',o:['Le prix','Le manque de temps','La complexité d’utilisation','Mes clients ne seraient pas intéressés, je n’en vois pas le besoin pour l’instant','Rien, je suis prêt(e) à l’utiliser','Autre']},
+  {id:'q18',type:'radio',l:'Quel budget mensuel seriez-vous prêt(e) à consacrer à un outil de fidélisation client ?',o:['Gratuit uniquement','Moins de 5'+nb+'000'+F,'Entre 5'+nb+'000 et 10'+nb+'000'+F,'Entre 10'+nb+'000 et 20'+nb+'000'+F,'Plus de 20'+nb+'000'+F]},
+  {id:'q19',type:'radio',l:'Accepteriez-vous d’être recontacté(e) pour tester la solution en avant-première ?',o:['Oui','Non']}]},
+ {k:'Cadeau',t:'Votre réduction de 50 %',d:'Merci d’être allé jusqu’ici. Indiquez vos coordonnées et le produit qui vous intéresse : votre code s’affiche juste après l’envoi.',q:[
+  {id:'q20',type:'contact',l:'Vos coordonnées pour recevoir votre code',h:'Votre code de réduction est rattaché à votre nom'},
+  {id:'reward',type:'radio',l:'Quel produit LinkUp vous intéresse le plus ?',h:'Vous pourrez changer d’avis au moment d’utiliser votre code',o:['LinkUp Card : carte NFC en PVC, métal ou bois','LinkUp Key : porte-clés connecté','LinkUp Plaque : QR code pour table, cuisine ou caisse','LinkUp Nano : tag NFC transportable partout','LinkUp Store : boutique en ligne livrée en 24 h','LinkUp Resto : menu QR, caisse et cuisine','Je choisirai plus tard']}]}
+];
+const Q=S.flatMap(s=>s.q), KEY='linkup-fidelisation-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3a2a00" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const f=document.getElementById('f'), stampsEl=document.getElementById('stamps'), doneEl=document.getElementById('done');
+let cur=0, reached=0;
+
+function qHTML(q){
+  let b='';
+  if(q.type==='text') b=`<input type="text" id="${q.id}" name="${q.id}" placeholder="${esc(q.ph)}" autocomplete="${q.ac||'off'}" aria-labelledby="${q.id}-l">`;
+  else if(q.type==='para') b=`<textarea id="${q.id}" name="${q.id}" placeholder="${esc(q.ph)}" aria-labelledby="${q.id}-l"></textarea>`;
+  else if(q.type==='radio'||q.type==='check'){
+    const t=q.type==='check'?'checkbox':'radio', long=q.o.some(o=>o.length>34);
+    b=`<div class="opts${q.o.length>4&&!long?' two':''}">${q.o.map(o=>`<label class="opt"><input type="${t}" name="${q.id}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`;
+    if(q.o.includes('Autre')) b+=`<input type="text" class="other" name="${q.id}_other" placeholder="Précisez votre réponse" aria-label="Précisez votre réponse « Autre »">`;
+  }
+  else if(q.type==='grid') b=q.rows.map((r,i)=>`<div class="gr" data-row="${i}"><p id="${q.id}-${i}">${esc(r)}</p><div class="seg" role="radiogroup" aria-labelledby="${q.id}-${i}">${q.cols.map(c=>`<label><input type="radio" name="${q.id}_${i}" value="${esc(c)}">${esc(c)}</label>`).join('')}</div></div>`).join('');
+  else if(q.type==='contact') b=`<div class="duo"><label class="fl">Prénom<input type="text" name="q20_prenom" autocomplete="given-name"></label><label class="fl">Nom<input type="text" name="q20_nom" autocomplete="family-name"></label></div><label class="fl">E-mail<input type="email" name="q20_email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com"></label><label class="fl">Numéro de téléphone (WhatsApp de préférence)<input type="tel" name="q20_tel" autocomplete="tel" inputmode="tel" placeholder="77 123 45 67"></label><p class="priv">Vos coordonnées servent à vous envoyer votre code et à vous recontacter au sujet des offres LinkUp.</p>`;
+  const req=q.req!==false?' <span class="req" aria-hidden="true">*</span>':'';
+  return `<fieldset data-q="${q.id}"${q.dep?' hidden':''}><legend id="${q.id}-l">${esc(q.l)}${req}${q.h?`<span class="hint">${esc(q.h)}</span>`:''}</legend>${b}<p class="msg" role="alert"></p></fieldset>`;
+}
+f.innerHTML=S.map((s,i)=>`<section class="sec" data-s="${i}"${i?' hidden':''}><h2 tabindex="-1">${esc(s.t)}</h2><p class="sub">${esc(s.d)}</p>${s.q.map(qHTML).join('')}
+  <div class="nav">${i?'<button type="button" class="btn" data-go="-1">Retour</button>':''}<button type="${i===S.length-1?'submit':'button'}" class="btn pri"${i===S.length-1?'':' data-go="1"'}>${i===S.length-1?'Envoyer et recevoir mon code':'Continuer'}</button></div>
+  ${i===S.length-1?'<p class="err-box" id="senderr" role="alert">L’envoi n’a pas abouti. Vérifiez votre connexion puis réessayez.</p>':''}</section>`).join('');
+
+function drawStamps(){
+  stampsEl.innerHTML=S.map((s,i)=>`<button type="button" class="st${i<reached&&i!==cur?' done':''}${i===cur?' cur':''}" data-j="${i}" ${i<=reached?'':'disabled'} aria-label="Étape ${i+1} sur ${S.length} : ${esc(s.k)}${i<reached?', terminée':''}"${i===cur?' aria-current="step"':''}><span class="dot">${STAR}</span><span class="lb">${esc(s.k)}</span></button>`).join('');
+}
+function show(i,quiet){
+  cur=i; reached=Math.max(reached,i);
+  f.querySelectorAll('.sec').forEach(x=>x.hidden=+x.dataset.s!==i);
+  drawStamps();
+  const h=f.querySelector(`[data-s="${i}"] h2`); if(quiet)return; window.scrollTo({top:document.querySelector('main').offsetTop-70,behavior:'smooth'}); h.focus({preventScroll:true});
+}
+
+function fail(fs,m){fs.classList.add('bad');fs.querySelector('.msg').textContent=m;return false}
+function check(q){
+  const fs=f.querySelector(`[data-q="${q.id}"]`); fs.classList.remove('bad'); fs.querySelectorAll('.gr').forEach(g=>g.classList.remove('bad'));
+  if(fs.hidden) return true;
+  const D=new FormData(f), v=k=>(D.get(k)||'').trim();
+  if(q.type==='text'||q.type==='para') return q.req===false||v(q.id)?true:fail(fs,'Merci de répondre à cette question.');
+  if(q.type==='radio'||q.type==='check'){
+    const a=D.getAll(q.id); if(!a.length) return fail(fs,q.type==='check'?'Cochez au moins une réponse.':'Choisissez une réponse.');
+    if(a.includes('Autre')&&!v(q.id+'_other')) return fail(fs,'Précisez votre réponse « Autre ».');
+    return true;
+  }
+  if(q.type==='grid'){
+    const miss=q.rows.map((_,i)=>i).filter(i=>!D.get(`${q.id}_${i}`));
+    miss.forEach(i=>fs.querySelector(`[data-row="${i}"]`).classList.add('bad'));
+    return miss.length?fail(fs,`Il reste ${miss.length} fonctionnalité${miss.length>1?'s':''} à noter.`):true;
+  }
+  if(q.type==='contact'){
+    if(!v('q20_prenom')||!v('q20_nom')) return fail(fs,'Indiquez votre prénom et votre nom.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('q20_email'))) return fail(fs,'Indiquez une adresse e-mail valide.');
+    if(v('q20_tel').replace(/\D/g,'').length<9) return fail(fs,'Indiquez un numéro de téléphone valide (9 chiffres minimum).');
+    return true;
+  }
+  return true;
+}
+function checkSec(i){
+  const bad=S[i].q.filter(q=>!check(q));
+  if(bad.length){const fs=f.querySelector(`[data-q="${bad[0].id}"]`);fs.scrollIntoView({behavior:'smooth',block:'center'});(fs.querySelector('input,textarea')||fs).focus({preventScroll:true})}
+  return !bad.length;
+}
+
+function sync(){
+  f.querySelectorAll('.other').forEach(o=>{const on=!!f.querySelector(`input[name="${o.name.replace('_other','')}"][value="Autre"]:checked`);o.classList.toggle('on',on)});
+  Q.filter(q=>q.dep).forEach(q=>{const on=new FormData(f).get(q.dep[0])===q.dep[1];f.querySelector(`[data-q="${q.id}"]`).hidden=!on});
+}
+function save(){try{const o={};for(const [k,v] of new FormData(f))(o[k]=o[k]||[]).push(v);localStorage.setItem(KEY,JSON.stringify({o,reached}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
+  for(const [k,vals] of Object.entries(d.o)){f.querySelectorAll(`[name="${CSS.escape(k)}"]`).forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=vals.includes(el.value);else el.value=vals[0]||''})}
+  reached=Math.min(d.reached||0,S.length-1)}catch(e){}}
+
+f.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const n=+b.dataset.go;if(n>0&&!checkSec(cur))return;show(cur+n);save()});
+stampsEl.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b||b.disabled||f.hidden)return;const j=+b.dataset.j;if(j>cur&&!checkSec(cur))return;show(j)});
+f.addEventListener('change',e=>{sync();const fs=e.target.closest('fieldset');if(fs&&fs.classList.contains('bad'))check(Q.find(q=>q.id===fs.dataset.q));save()});
+f.addEventListener('input',e=>{if(!e.target.matches('input[type=text],input[type=tel],input[type=email],textarea'))return;const fs=e.target.closest('fieldset');if(fs&&fs.classList.contains('bad'))check(Q.find(q=>q.id===fs.dataset.q));save()});
+
+function answers(){
+  const D=new FormData(f), out=[];
+  for(const q of Q){
+    const fs=f.querySelector(`[data-q="${q.id}"]`); if(fs.hidden) continue;
+    let a;
+    if(q.type==='grid') a=q.rows.map((r,i)=>[r,D.get(`${q.id}_${i}`)||'']);
+    else if(q.type==='contact') a=['prenom','nom','email','tel'].map(k=>(D.get('q20_'+k)||'').trim()).join(' · ');
+    else if(q.type==='radio'||q.type==='check') a=D.getAll(q.id).map(x=>x==='Autre'?`Autre : ${(D.get(q.id+'_other')||'').trim()}`:x);
+    else a=(D.get(q.id)||'').trim();
+    out.push({q,a});
+  }
+  return out;
+}
+const live=()=>!!CONFIG.apiUrl||(!!CONFIG.formId&&Object.values(CONFIG.entries).flat().every(Boolean));
+const DONE=KEY+'-done';
+function makeCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(6);crypto.getRandomValues(r);return 'LK50-'+[...r].map(x=>A[x%A.length]).join('')}
+function payload(code){
+  const D=new FormData(f), ans={};
+  for(const {q,a} of answers()){
+    if(q.type==='grid') ans[q.id]=Object.fromEntries(a);
+    else if(q.type==='contact') continue;
+    else ans[q.id]=a;
+  }
+  const n=new Date(),z=x=>String(x).padStart(2,'0');
+  const c=k=>(D.get('q20_'+k)||'').trim();
+  return {code,offre:'-50%',produit_choisi:(D.get('reward')||''),contact:{prenom:c('prenom'),nom:c('nom'),email:c('email').toLowerCase(),telephone:c('tel')},soumis_le:`${n.getFullYear()}-${z(n.getMonth()+1)}-${z(n.getDate())} ${z(n.getHours())}:${z(n.getMinutes())}`,source:location.hostname||'web',reponses:ans};
+}
+async function postApi(data){
+  const csrf=document.cookie.split('; ').find(x=>x.startsWith('csrftoken='))?.split('=')[1]||'';
+  const r=await fetch(CONFIG.apiUrl,{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':decodeURIComponent(csrf)},body:JSON.stringify(data)});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  try{const j=await r.json();if(j&&typeof j.code==='string'&&/^[A-Z0-9-]{4,24}$/.test(j.code))return j.code}catch(x){}
+  return data.code;
+}
+async function postGoogle(code){
+  const D=new FormData(f), p=new URLSearchParams(), E=Object.assign({},CONFIG.entries,CONFIG.extra);
+  for(const q of Q){
+    if(f.querySelector(`[data-q="${q.id}"]`).hidden||!E[q.id]) continue;
+    if(q.type==='grid'){q.rows.forEach((_,i)=>p.append(`entry.${E.q15[i]}`,D.get(`${q.id}_${i}`)||''));continue}
+    if(q.type==='contact'){p.append(`entry.${E.q20}`,['prenom','nom','email','tel'].map(k=>D.get('q20_'+k)).join(' · '));continue}
+    if(q.type==='radio'||q.type==='check'){D.getAll(q.id).forEach(x=>{if(x==='Autre'){p.append(`entry.${E[q.id]}`,'__other_option__');p.append(`entry.${E[q.id]}.other_option_response`,D.get(q.id+'_other')||'')}else p.append(`entry.${E[q.id]}`,x)});continue}
+    p.append(`entry.${E[q.id]}`,D.get(q.id)||'');
+  }
+  if(E.code) p.append(`entry.${E.code}`,code);
+  await fetch(`https://docs.google.com/forms/d/e/${CONFIG.formId}/formResponse`,{method:'POST',mode:'no-cors',body:p});
+}
+function renderDone(d,recap){
+  reached=S.length; cur=-1; drawStamps(); f.hidden=true;
+  const prod=d.produit&&d.produit!=='Je choisirai plus tard'?d.produit.split(' : ')[0]:'le produit LinkUp de votre choix';
+  const wa=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Bonjour LinkUp, ${d.nom?`je suis ${d.nom}, `:''}j'ai répondu à l'enquête fidélisation. Mon code de réduction : ${d.code} (${prod}).`)}`;
+  doneEl.innerHTML=`<div class="done-card"><div class="full" aria-hidden="true">${S.map((_,i)=>`<span class="dot" style="animation-delay:${i*90}ms">${STAR}</span>`).join('')}</div>
+    <h2 tabindex="-1">Carte complète, merci&nbsp;!</h2>
+    <p>Vos réponses vont nous aider à construire un outil vraiment adapté aux commerçants. Voici votre cadeau.</p>
+    <div class="coupon"><b class="pct">−50<small>%</small></b><div><span class="cl">Votre code de réduction</span><span class="code" id="code"></span><span class="cl" id="prod"></span></div></div>
+    <div class="acts"><button type="button" class="btn" id="copy">Copier le code</button><a class="btn pri" id="wa" href="${esc(wa)}">Recevoir mon code sur WhatsApp</a></div>
+    <p class="small">Gardez ce code (ou faites une capture d’écran) et présentez-le lors de votre commande. Une question&nbsp;: WhatsApp 77&nbsp;613&nbsp;71&nbsp;42.${CONFIG.offerTerms?' '+esc(CONFIG.offerTerms):''}</p>
+    ${d.live?'':`<p class="note"><strong>Mode prototype.</strong> Ni le back office ni le Google Form ne sont branchés : les réponses ne sont envoyées nulle part et le code n’est enregistré que sur cet appareil.</p>
+    ${recap?`<details><summary>Voir les données qui seront envoyées</summary><pre>${esc(JSON.stringify(recap,null,2))}</pre></details>`:''}
+    <p style="margin-top:14px"><button type="button" class="btn" id="again">Recommencer</button></p>`}</div>`;
+  doneEl.querySelector('#code').textContent=d.code;
+  doneEl.querySelector('#prod').textContent='Valable sur '+prod;
+  doneEl.hidden=false;
+}
+f.addEventListener('submit',async e=>{
+  e.preventDefault(); if(!checkSec(cur)) return;
+  const btn=f.querySelector('button[type=submit]'), er=document.getElementById('senderr'), isLive=live();
+  er.classList.remove('on');
+  let code=makeCode(); const data=payload(code);
+  if(isLive){btn.disabled=true;btn.textContent='Envoi…';
+    try{code=CONFIG.apiUrl?await postApi(data):(await postGoogle(code),code)}
+    catch(x){btn.disabled=false;btn.textContent='Envoyer et recevoir mon code';er.classList.add('on');return}}
+  const d={code,produit:data.produit_choisi,nom:`${data.contact.prenom} ${data.contact.nom}`,live:isLive};
+  try{localStorage.removeItem(KEY);localStorage.setItem(DONE,JSON.stringify(d))}catch(x){}
+  renderDone(d,data);
+  window.scrollTo({top:document.querySelector('main').offsetTop-70,behavior:'smooth'}); doneEl.querySelector('h2').focus({preventScroll:true});
+});
+doneEl.addEventListener('click',async e=>{
+  if(e.target.id==='copy'){try{await navigator.clipboard.writeText(doneEl.querySelector('#code').textContent);e.target.textContent='Code copié'}catch(x){e.target.textContent='Sélectionnez le code pour le copier'}}
+  if(e.target.id==='again'){try{localStorage.removeItem(DONE)}catch(x){}f.reset();sync();reached=0;doneEl.hidden=true;f.hidden=false;show(0)}
+});
+
+let prev=null;try{prev=JSON.parse(localStorage.getItem(DONE)||'null')}catch(x){}
+if(prev&&prev.code){renderDone(prev,null)}else{load(); sync(); show(Math.min(reached,S.length-1),true)}
+}
+</script>
+</body>
+</html>

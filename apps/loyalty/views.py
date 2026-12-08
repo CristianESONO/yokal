@@ -26,6 +26,11 @@ from apps.billing.decorators import subscription_required
 
 
 def landing(request):
+    from apps.survey.views import survey_page
+
+    response = survey_page(request)
+    if response:
+        return response
     # La vitrine publique est servie par Next.js. On redirige vers ce site.
     return redirect(settings.VITRINE_URL)
 

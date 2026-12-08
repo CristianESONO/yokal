@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     'apps.dashboard',
     'apps.api',
     'apps.billing',
+    'apps.survey',
 ]
 
 MIDDLEWARE = [
@@ -44,6 +45,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'config.urls'
+ENQUETE_HOST = os.getenv('ENQUETE_HOST', 'enquête.linkup.sn').encode('idna').decode('ascii')
 
 TEMPLATES = [
     {

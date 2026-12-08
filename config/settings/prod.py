@@ -5,6 +5,7 @@ ALLOWED_HOSTS = [
     "yokalma.com",
     "www.yokalma.com",
     "yokalma.linkup.sn",
+    os.getenv('ENQUETE_HOST', 'enquête.linkup.sn').encode('idna').decode('ascii'),
 ]
 
 # Sans cette ligne, VITRINE_URL garderait le repli dev de base.py (localhost:3000)
